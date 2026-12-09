@@ -1,10 +1,10 @@
 # TP DHCP : Serveur DHCP avec ISC Kea
 
-**Établissement :** Université Cheikh Anta Diop de Dakar, École Supérieure Polytechnique (ESP)  
-**Cours :** Services Réseaux Avancés, DGI-ESP, Licence 3 GLSI, année 2026-2027  
+**Établissement :** DGI ESP / UCAD  
+**Cours :** Services Réseaux Avancés, L3 GLSI, année universitaire 2026/2027  
 **Enseignant :** Dr. GUEYE  
 **Binôme :** Pape Moussa Gassama et Omar Aminata Diop  
-**Date :** 8 décembre 2026  
+**Date de réalisation :** 8 décembre 2026  
 
 ---
 
@@ -24,11 +24,9 @@
 
 ## 1. Introduction et objectifs
 
-Le protocole **DHCP (Dynamic Host Configuration Protocol)** distribue automatiquement aux postes d'un réseau leur configuration IP : adresse, masque, passerelle, serveurs DNS et nom de domaine. Sans lui, il faudrait configurer chaque machine à la main.
+Le protocole **DHCP (Dynamic Host Configuration Protocol)** donne automatiquement aux postes d'un réseau leur configuration IP : adresse, masque, passerelle, serveurs DNS et nom de domaine. L'adresse est prêtée pour une durée limitée, appelée bail.
 
-> **Analogie :** le serveur DHCP fonctionne comme l'accueil d'un hôtel. Un client arrive (Discover), l'accueil lui propose une chambre libre (Offer), le client l'accepte (Request) et l'accueil lui remet la clé pour une durée donnée (ACK). Une réservation, c'est un client habitué à qui l'on garde toujours la même chambre.
-
-Ce TP utilise **ISC Kea**, le successeur moderne du serveur ISC DHCP. Les tâches demandées sont :
+Pour ce TP, nous avons utilisé **ISC Kea**, qui remplace l'ancien serveur ISC DHCP. Les tâches demandées sont :
 
 1. installer `kea-dhcp4-server` et configurer un subnet avec un pool d'adresses et une réservation par adresse MAC ;
 2. valider la syntaxe (`kea-dhcp4 -t`) puis redémarrer le service ;
@@ -38,7 +36,7 @@ Ce TP utilise **ISC Kea**, le successeur moderne du serveur ISC DHCP. Les tâche
 
 ## 2. Environnement et architecture
 
-Le TP a été réalisé avec deux machines virtuelles Kali Linux (KVM/libvirt) sur le poste `omar-hp`. Elles sont reliées par un réseau virtuel **isolé** (`tp-dhcp`), sans DHCP de l'hyperviseur : Kea est le seul serveur DHCP du réseau, ce qui évite toute interférence.
+Nous avons travaillé avec deux machines virtuelles Kali Linux (KVM/libvirt) sur le poste `omar-hp`. Elles sont reliées par un réseau virtuel isolé (`tp-dhcp`) où l'hyperviseur ne fait pas de DHCP, donc Kea est le seul serveur à répondre aux clients.
 
 | Élément | Rôle | Système | Adresse / paramètre |
 |---|---|---|---|
@@ -63,7 +61,7 @@ Le TP a été réalisé avec deux machines virtuelles Kali Linux (KVM/libvirt) s
 
 ### 3.1 Installation des paquets
 
-On installe le serveur DHCPv4, l'outil d'administration `kea-admin` (utile pour la tâche 5) et MariaDB, compatible MySQL :
+Nous avons installé le serveur DHCPv4, l'outil `kea-admin` (il sert à la tâche 5) et MariaDB, qui est compatible MySQL :
 
 ```bash
 sudo apt install kea-dhcp4-server kea-admin mariadb-server -y
@@ -75,11 +73,11 @@ sudo apt install kea-dhcp4-server kea-admin mariadb-server -y
 ![Figure 2 : Fin de l'installation, service kea-dhcp4-server désactivé par Kali](captures/02-fin-installation-service-desactive.png)
 *Figure 2 : Fin de l'installation : sur Kali, le service `kea-dhcp4-server` est installé mais désactivé*
 
-> **Remarque :** Kali Linux désactive par défaut les services réseau nouvellement installés (« It looks like a network service, we disable it »). Il faut donc les activer avec `systemctl enable` (section 4).
+> **Remarque :** Kali désactive les services réseau qu'on vient d'installer (« It looks like a network service, we disable it »). Il a donc fallu les activer nous-mêmes avec `systemctl enable` (section 4).
 
 ### 3.2 Adresse IP fixe du serveur
 
-Un serveur DHCP doit avoir une adresse **fixe** dans le réseau qu'il dessert. L'interface `eth1` a été configurée avec NetworkManager :
+Le serveur ne peut pas obtenir sa propre adresse par DHCP, il lui faut une IP fixe dans le réseau qu'il dessert. Nous avons configuré `eth1` avec NetworkManager :
 
 ```bash
 sudo nmcli con add type ethernet ifname eth1 con-name lan-dhcp \
@@ -87,7 +85,7 @@ sudo nmcli con add type ethernet ifname eth1 con-name lan-dhcp \
 sudo nmcli con up lan-dhcp
 ```
 
-Le fichier de configuration d'origine (un exemple de 23 Ko) a été sauvegardé sous `kea-dhcp4.conf.orig` avant d'être remplacé.
+Avant de le remplacer, nous avons gardé le fichier de configuration fourni par le paquet (un exemple de 23 Ko) sous le nom `kea-dhcp4.conf.orig`.
 
 ![Figure 3 : Sauvegarde du fichier d'origine et IP fixe 192.168.10.1 sur eth1](captures/03-sauvegarde-config-ip-fixe-eth1.png)
 *Figure 3 : Sauvegarde du fichier d'origine (`kea-dhcp4.conf.orig`) et IP fixe `192.168.10.1` sur `eth1`*
@@ -158,13 +156,13 @@ Le fichier de configuration d'origine (un exemple de 23 Ko) a été sauvegardé 
 | `subnet4` / `id` / `subnet` | Sous-réseau `192.168.10.0/24`, identifié par l'id 1 |
 | `pools` | Plage dynamique `192.168.10.100` à `192.168.10.200` (101 adresses) |
 | `option-data` | Options envoyées aux clients : passerelle (`routers`), serveurs DNS, domaine `glsi.local` |
-| `reservations` | Association fixe MAC → IP. L'adresse réservée (`.50`) est **hors du pool**, pour qu'elle ne soit jamais donnée à un autre poste |
+| `reservations` | Association fixe MAC → IP. L'adresse réservée (`.50`) est hors du pool, pour qu'elle ne soit jamais donnée à un autre poste |
 
 ---
 
 ## 4. Tâche 2 : validation de la syntaxe et redémarrage
 
-L'option `-t` de `kea-dhcp4` analyse le fichier **sans démarrer le serveur**. En cas d'erreur (JSON mal formé, paramètre inconnu), elle l'indique ; sinon, elle affiche la configuration chargée.
+L'option `-t` vérifie le fichier sans démarrer le serveur. S'il y a une erreur (JSON mal formé, paramètre inconnu), Kea l'affiche ; sinon il montre la configuration qu'il a chargée.
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
@@ -173,7 +171,7 @@ sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ![Figure 6 : Validation réussie, sous-réseau ajouté et écoute sur eth1](captures/06-validation-kea-dhcp4-t.png)
 *Figure 6 : Validation réussie : le sous-réseau `192.168.10.0/24` est ajouté et Kea écoute sur `eth1`*
 
-Les deux avertissements (`WARN`) sont normaux : ils signalent simplement que le multi-threading est actif. La configuration étant valide, on active le service au démarrage, puis on le redémarre :
+Les deux lignes `WARN` indiquent seulement que le multi-threading est activé. La configuration est valide, donc nous avons activé le service au démarrage puis l'avons redémarré :
 
 ```bash
 sudo systemctl enable --now kea-dhcp4-server
@@ -188,7 +186,7 @@ systemctl status kea-dhcp4-server --no-pager
 
 ## 5. Tâche 3 : observation du cycle DORA avec Wireshark
 
-Le cycle **DORA** est l'échange de quatre messages par lequel un client obtient une adresse :
+Un client obtient son adresse en échangeant quatre messages avec le serveur, d'où le nom **DORA** :
 
 | Message | Sens | Rôle |
 |---|---|---|
@@ -199,7 +197,7 @@ Le cycle **DORA** est l'échange de quatre messages par lequel un client obtient
 
 ### 5.1 Préparation du client
 
-Sur le poste client, NetworkManager demandait automatiquement une adresse. Pour provoquer la demande nous-mêmes, on lui retire la gestion de `eth1` et on efface l'adresse :
+Sur le client, NetworkManager demandait une adresse tout seul dès le démarrage. Pour lancer la demande nous-mêmes, nous lui avons retiré la gestion de `eth1` et avons effacé l'adresse :
 
 ```bash
 sudo nmcli device set eth1 managed no
@@ -211,7 +209,7 @@ sudo ip addr flush dev eth1
 
 ### 5.2 Capture et demande d'adresse
 
-Wireshark est lancé sur `eth1` avec le filtre d'affichage `bootp`, puis le client demande une adresse avec `dhcpcd` (`-4` : IPv4, `-1` : une seule demande puis sortie) :
+Nous avons lancé Wireshark sur `eth1` avec le filtre `bootp`, puis demandé une adresse avec `dhcpcd` (`-4` pour IPv4, `-1` pour faire une seule demande et quitter) :
 
 ```bash
 wireshark -i eth1 -k &
@@ -224,11 +222,11 @@ sudo dhcpcd -4 -1 eth1
 ![Figure 10 : Cycle DORA complet avec le filtre bootp](captures/10-wireshark-cycle-dora-bootp.png)
 *Figure 10 : Cycle DORA complet avec le filtre `bootp` : même Transaction ID `0x3a317652` pour les 4 messages*
 
-> **Filtre bootp :** le filtre s'affiche en **jaune** dans Wireshark 4.6. DHCP est une extension de l'ancien protocole BOOTP ; depuis Wireshark 3.0 le filtre s'appelle `dhcp` et `bootp` est conservé comme **alias obsolète**. Il fonctionne, mais `dhcp` est recommandé.
+> **Remarque :** le filtre `bootp` apparaît en jaune dans Wireshark 4.6. DHCP vient de l'ancien protocole BOOTP, et depuis Wireshark 3.0 le filtre s'appelle `dhcp`. `bootp` marche encore mais il est obsolète.
 
 ### 5.3 Analyse des paquets
 
-Les paquets ont été analysés avec `tshark`, la version en ligne de commande de Wireshark :
+Nous avons ensuite lu le détail des paquets avec `tshark`, la version en ligne de commande de Wireshark :
 
 | N° | Source → Destination | Type | Points importants |
 |---|---|---|---|
@@ -244,7 +242,7 @@ tshark -r /tmp/wireshark_eth1CGQ7Z3.pcapng -Y 'frame.number==99' -O dhcp | grep 
 ![Figure 11 : Options DHCP d'un paquet Offer](captures/11-tshark-options-offer.png)
 *Figure 11 : Options DHCP d'un paquet Offer : adresse proposée, masque, routeur, DNS, domaine, durée du bail, identifiant du serveur*
 
-On retrouve exactement les valeurs du fichier de configuration : option 1 (masque `255.255.255.0`), option 3 (routeur), option 6 (DNS), option 15 (`glsi.local`), option 51 (bail de 3600 s), option 54 (identifiant du serveur `192.168.10.1`), options 58 et 59 (T1 = 900 s, T2 = 1800 s).
+Les valeurs correspondent à notre fichier de configuration : option 1 (masque `255.255.255.0`), option 3 (routeur), option 6 (DNS), option 15 (`glsi.local`), option 51 (bail de 3600 s), option 54 (identifiant du serveur `192.168.10.1`), options 58 et 59 (T1 = 900 s, T2 = 1800 s).
 
 ---
 
@@ -252,13 +250,13 @@ On retrouve exactement les valeurs du fichier de configuration : option 1 (masqu
 
 ### 6.1 Problème rencontré : la réservation est ignorée
 
-Lors de la capture précédente, le client a reçu `192.168.10.100` (adresse du pool) au lieu de `192.168.10.50` (adresse réservée), alors que sa MAC est bien celle de la réservation.
+Pendant la capture de la section 5, le client a reçu `192.168.10.100`, une adresse du pool, au lieu de `192.168.10.50`. Sa MAC était pourtant celle de la réservation.
 
-**Cause :** au démarrage de la VM, NetworkManager avait déjà obtenu `192.168.10.50` en s'identifiant avec un **client-id** (option 61). `dhcpcd` envoie un client-id **différent**, basé sur un DUID. Par défaut, Kea identifie un client par son client-id : il a donc pris `dhcpcd` pour un **autre client**, et ne pouvait pas lui donner une adresse déjà louée. Il a pris une adresse du pool.
+En cherchant, nous avons compris qu'au démarrage de la VM, NetworkManager avait déjà obtenu `192.168.10.50` en envoyant un client-id (option 61). `dhcpcd` envoie un autre client-id, construit à partir d'un DUID. Comme Kea reconnaît d'abord les clients par leur client-id, il a cru avoir affaire à un deuxième poste. L'adresse `.50` étant déjà louée au « premier », il a donné au client une adresse du pool.
 
 ### 6.2 Correction
 
-On demande à Kea d'ignorer le client-id et d'identifier les clients **uniquement par leur adresse MAC**, ce qui correspond exactement à l'objectif d'une réservation par MAC. On ajoute dans la section `Dhcp4` :
+Notre réservation est faite par MAC, donc nous avons demandé à Kea d'ignorer le client-id en ajoutant cette ligne dans la section `Dhcp4` :
 
 ```json
 "match-client-id": false,
@@ -269,12 +267,12 @@ On demande à Kea d'ignorer le client-id et d'identifier les clients **uniquemen
 
 ### 6.3 Vérification
 
-Le client redemande une adresse. Son ancien bail (`.100`) n'est plus valable : le serveur répond **NAK** (refus, grâce à `authoritative: true`). Le client recommence alors un cycle DORA complet et reçoit l'adresse réservée.
+Quand le client redemande son ancien bail (`.100`), le serveur répond NAK, c'est-à-dire un refus (c'est possible grâce à `authoritative: true`). Le client refait alors un DORA complet et reçoit l'adresse réservée.
 
 ![Figure 13 : NAK sur l'ancienne adresse puis attribution de 192.168.10.50](captures/13-nak-puis-adresse-reservee.png)
 *Figure 13 : NAK sur l'ancienne adresse, puis nouveau DORA : le client obtient `192.168.10.50`*
 
-Pour montrer que l'attribution est **systématique**, l'adresse est effacée puis redemandée trois fois de suite :
+Pour vérifier que ce n'était pas un coup de chance, nous avons effacé puis redemandé l'adresse trois fois de suite :
 
 ```bash
 for i in 1 2 3; do
@@ -287,7 +285,7 @@ done
 ![Figure 14 : Trois demandes successives, 192.168.10.50 à chaque fois](captures/14-reservation-trois-essais.png)
 *Figure 14 : Trois demandes successives : `192.168.10.50` est attribuée à chaque fois*
 
-**Contre-épreuve :** on change temporairement l'adresse MAC du client. Une MAC non réservée doit recevoir une adresse du pool, et la vraie MAC doit retrouver son adresse réservée.
+Nous avons aussi changé la MAC du client pour un essai. Avec une MAC non réservée, il doit recevoir une adresse du pool, et avec sa vraie MAC il doit retrouver `.50` :
 
 ```bash
 sudo ip link set eth1 down
@@ -300,13 +298,13 @@ sudo dhcpcd -4 -1 eth1                            # → adresse du pool
 ![Figure 15 : MAC non réservée → pool, MAC réservée → 192.168.10.50](captures/15-mac-differente-adresse-pool.png)
 *Figure 15 : MAC `52:54:00:aa:bb:cc` → `192.168.10.101` (pool) ; MAC réservée → `192.168.10.50`*
 
-La réservation fonctionne : le poste de MAC `52:54:00:10:00:42` reçoit systématiquement `192.168.10.50`, alors qu'un autre poste reçoit une adresse du pool.
+La MAC `52:54:00:aa:bb:cc` a reçu `192.168.10.101`, puis la vraie MAC a de nouveau obtenu `192.168.10.50`.
 
 ---
 
 ## 7. Tâche 5 : backend MySQL et API REST
 
-Jusqu'ici, les baux étaient stockés dans un fichier CSV (`memfile`). On les stocke maintenant dans une base **MySQL** (ici MariaDB). Cela permet de les consulter en SQL et de partager la base entre plusieurs serveurs DHCP.
+Jusqu'ici, Kea gardait les baux dans un fichier CSV (`memfile`). Dans cette partie, nous les avons mis dans une base MySQL (MariaDB chez nous), ce qui permet de les lire en SQL et de partager la base entre plusieurs serveurs DHCP.
 
 ### 7.1 Préparation de la base de données
 
@@ -331,7 +329,7 @@ SHOW DATABASES;
 
 ### 7.2 Initialisation du schéma avec kea-admin
 
-`kea-admin db-init` crée toutes les tables dont Kea a besoin, en exécutant le script SQL fourni avec Kea :
+`kea-admin db-init` exécute le script SQL livré avec Kea et crée les tables dont il a besoin :
 
 ```bash
 sudo kea-admin db-init mysql -u kea -p passer123 -n kea
@@ -352,7 +350,7 @@ sudo kea-admin db-init mysql -u kea -p passer123 -n kea
 
 ### 7.3 Nouvelle configuration de Kea
 
-L'ancienne version (`memfile`) est sauvegardée dans `kea-dhcp4.conf.memfile`. Trois blocs sont modifiés ou ajoutés :
+Nous avons gardé la version `memfile` dans `kea-dhcp4.conf.memfile`, puis modifié ou ajouté ces trois blocs :
 
 ```json
 "lease-database": {
@@ -384,7 +382,7 @@ L'ancienne version (`memfile`) est sauvegardée dans `kea-dhcp4.conf.memfile`. T
 | Bloc | Rôle |
 |---|---|
 | `lease-database` | Type `mysql`, avec le nom de la base, l'utilisateur, le mot de passe, l'hôte et le port 3306 |
-| `libdhcp_mysql.so` | Depuis Kea 2.6, le support MySQL est un **hook** séparé qu'il faut charger ; sinon Kea refuse le type `mysql` |
+| `libdhcp_mysql.so` | Depuis Kea 2.6, MySQL est géré par un hook séparé ; sans lui, Kea refuse le type `mysql` |
 | `libdhcp_lease_cmds.so` | Hook qui ajoute les commandes de gestion des baux, dont `lease4-get-all` |
 | `control-sockets` (`http`) | Ouvre l'API REST sur `127.0.0.1:8000`. Depuis Kea 3.0, le serveur DHCP expose lui-même l'API HTTP ; l'ancien agent séparé `kea-ctrl-agent` est obsolète |
 
@@ -397,11 +395,11 @@ systemctl status kea-dhcp4-server --no-pager
 ![Figure 21 : Configuration valide et service redémarré avec le backend MySQL](captures/21-redemarrage-backend-mysql.png)
 *Figure 21 : Configuration valide et service redémarré avec le backend MySQL*
 
-Les journaux du service (`journalctl -u kea-dhcp4-server`) confirment le chargement : `MYSQL_INIT_OK`, `HOOKS_LIBRARY_LOADED` pour les deux bibliothèques, et `HTTP_COMMAND_MGR_SERVICE_STARTED ... address: 127.0.0.1 port: 8000`.
+Dans `journalctl -u kea-dhcp4-server`, on voit `MYSQL_INIT_OK`, `HOOKS_LIBRARY_LOADED` pour les deux bibliothèques, et `HTTP_COMMAND_MGR_SERVICE_STARTED ... address: 127.0.0.1 port: 8000`, donc tout s'est bien chargé.
 
 ### 7.4 Création de baux dans MySQL
 
-La nouvelle base est vide. Le client redemande donc une adresse, avec sa MAC réservée puis avec la MAC `52:54:00:aa:bb:cc`, pour obtenir deux baux.
+La base était vide au départ. Pour la remplir, le client a demandé une adresse avec sa MAC réservée, puis avec la MAC `52:54:00:aa:bb:cc`.
 
 ![Figure 22 : Deux baux obtenus, .50 et .100](captures/22-client-deux-baux.png)
 *Figure 22 : Deux baux obtenus : `192.168.10.50` (MAC réservée) et `192.168.10.100` (autre MAC)*
@@ -413,11 +411,11 @@ sudo mariadb kea -e 'SELECT INET_NTOA(address) AS ip, HEX(hwaddr) AS mac, valid_
 ![Figure 23 : Les deux baux enregistrés dans la table lease4](captures/23-select-lease4.png)
 *Figure 23 : Les deux baux sont bien enregistrés dans la table `lease4` de MySQL*
 
-Dans la table, l'adresse IP est stockée sous forme d'entier : `INET_NTOA()` la convertit en notation décimale pointée, et `HEX()` affiche la MAC stockée en binaire.
+Kea enregistre l'adresse IP sous forme d'entier et la MAC en binaire. `INET_NTOA()` et `HEX()` servent juste à les rendre lisibles.
 
 ### 7.5 Interrogation des baux par l'API REST
 
-L'API REST de Kea reçoit des commandes au format **JSON** dans une requête HTTP **POST** :
+On envoie les commandes à l'API REST de Kea en JSON, dans une requête HTTP POST :
 
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' \
@@ -437,7 +435,7 @@ curl -s -X POST -H 'Content-Type: application/json' \
 ![Figure 25 : Réponse résumée, result 0 et 2 baux trouvés](captures/25-api-rest-resume.png)
 *Figure 25 : Réponse résumée : `"result": 0` (succès) et `"2 IPv4 lease(s) found."`*
 
-Le code `"result": 0` signifie que la commande a réussi. L'API renvoie les mêmes baux que la requête SQL : ils sont donc bien lus depuis le backend MySQL.
+`"result": 0` veut dire que la commande a réussi, et les baux renvoyés sont les mêmes que ceux de la requête SQL.
 
 ---
 
@@ -456,6 +454,6 @@ Le code `"result": 0` signifie que la commande a réussi. L'API renvoie les mêm
 
 ## 9. Conclusion
 
-Ce TP nous a permis de mettre en place un serveur DHCP complet avec ISC Kea : distribution des adresses du sous-réseau `192.168.10.0/24` avec leurs options, validation de la configuration avant chaque redémarrage, et observation du cycle DORA dans Wireshark, où les quatre messages sont liés par un même Transaction ID.
+Ce TP nous a permis d'installer un serveur DHCP Kea qui distribue les adresses du réseau `192.168.10.0/24` avec leurs options. Dans Wireshark, nous avons vu les quatre messages du cycle DORA, tous avec le même Transaction ID.
 
-Nous avons aussi appris à diagnostiquer un problème réel : une réservation ignorée parce que deux clients DHCP n'envoyaient pas le même client-id. Une fois l'identification faite uniquement par adresse MAC, le poste réservé reçoit systématiquement `192.168.10.50`. Enfin, le passage au backend MySQL et l'API REST permettent de consulter les baux actifs aussi bien en SQL qu'avec la commande `lease4-get-all`, ce qui facilite la supervision et l'automatisation du service.
+La partie la plus longue a été la réservation : le client recevait une adresse du pool parce que NetworkManager et `dhcpcd` n'envoyaient pas le même client-id. Avec `match-client-id: false`, le poste réservé obtient `192.168.10.50` à chaque demande. Pour finir, avec le backend MySQL, nous pouvons lire les baux actifs en SQL dans la table `lease4` ou avec la commande `lease4-get-all` de l'API REST.
