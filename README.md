@@ -4,7 +4,7 @@
 **Enseignant :** Dr. GUEYE  
 **Binôme :** Pape Moussa Gassama et Omar Aminata Diop  
 
-Ce dépôt regroupe nos comptes rendus de TP sur l'accès et la prise de contrôle à distance. Chaque dossier contient un `README.md` détaillé et un dossier `captures/` avec les captures d'écran.
+Ce dépôt regroupe nos comptes rendus de TP sur l'accès et la prise de contrôle à distance, ainsi que sur l'attribution automatique des adresses avec DHCP. Chaque dossier contient un `README.md` détaillé et un dossier `captures/` avec les captures d'écran.
 
 ---
 
@@ -15,6 +15,7 @@ Ce dépôt regroupe nos comptes rendus de TP sur l'accès et la prise de contrô
 | [TP SSH](TP_SSH/README.md) | Mise en place du protocole SSH | 14/11/2026 | OpenSSH, Tailscale, authentification par clés, tunnels SSH vers Apache et MariaDB |
 | [TP RDP](TP_RDP/README.md) | Configuration et utilisation de Remote Desktop Protocol | 24/11/2026 | Bureau à distance Windows, client Remmina, gestion des sessions, Linux en serveur RDP |
 | [TP VNC](TP_VNC/README.md) | Configuration et utilisation de VNC et noVNC | 25/11/2026 | TigerVNC et XFCE, tunnel SSH, noVNC et websockify, services systemd |
+| [TP DHCP](TP_DHCP/README.md) | Serveur DHCP avec ISC Kea | 08/12/2026 | Pool et réservation par MAC, cycle DORA sous Wireshark, backend MySQL, API REST `lease4-get-all` |
 
 ---
 
@@ -29,7 +30,10 @@ TP_RESEAUX/
 ├── TP_RDP/
 │   ├── README.md
 │   └── captures/
-└── TP_VNC/
+├── TP_VNC/
+│   ├── README.md
+│   └── captures/
+└── TP_DHCP/
     ├── README.md
     └── captures/
 ```
