@@ -7,14 +7,7 @@
 **Date de réalisation :** 26 décembre 2026  
 **Domaine interne :** `glsi.local` — **Serveur principal :** `srv-glsi`  
 
----
-
-> **Note sur les captures d'écran.** Les 56 figures de ce rapport sont dans `captures/`.
-> Chacune montre une commande réellement exécutée et sa sortie réelle : dans le terminal de
-> `srv-glsi`, sur l'écran de la machine virtuelle cliente Linux (`virsh screenshot`), ou sur
-> le poste Windows `pc-direction` du binôme, relié au laboratoire par Tailscale (section 2.7).
-> Les sorties complètes sont aussi conservées en texte dans `preuves/`, les fichiers de
-> configuration dans `configurations/` et les scripts utilisés dans `outils/`.
+**Version PDF avec page de garde :** [Rapport_Projet_Mi_Parcours_GLSI.pdf](Rapport_Projet_Mi_Parcours_GLSI.pdf)
 
 ---
 

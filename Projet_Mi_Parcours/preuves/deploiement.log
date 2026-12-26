@@ -41,7 +41,7 @@ Executing: /usr/lib/systemd/systemd-sysv-install enable nmbd
         CPU: 122ms
 == 5/5 Preuves ==
 
->> Preuves : /home/doa/.config/Claude/scratch-workspaces/5cece3e2-110b-45b1-acdf-fc7ee5be056e/edd3ff97-2127-4ffa-86ae-fca233e46005/scratch-2026-12-25-a80088/projet-glsi/04-samba/../07-tests/preuves/
+>> Preuves : ~/projet-glsi/04-samba/../07-tests/preuves/
 
 Si un acces est refuse, lire le journal du client concerne :
    sudo tail -f /var/log/samba/log.<nom-ou-ip-du-client>
@@ -105,7 +105,7 @@ comptes Samba              11
 montage CIFS               /mnt/projets 
 port noVNC                 websockify non lance
 
-Journal complet : /home/doa/.config/Claude/scratch-workspaces/5cece3e2-110b-45b1-acdf-fc7ee5be056e/edd3ff97-2127-4ffa-86ae-fca233e46005/scratch-2026-12-25-a80088/projet-glsi/07-tests/preuves/deploiement-20261226-004711.log
+Journal complet : ~/projet-glsi/07-tests/preuves/deploiement-20261226-004711.log
 Mots de passe   : sudo cat /root/glsi-secrets.txt   (ne jamais recopier dans le rapport)
 
 RESTE A FAIRE A LA MAIN :

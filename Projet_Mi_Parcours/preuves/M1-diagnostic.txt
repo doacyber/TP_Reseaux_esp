@@ -319,10 +319,8 @@ udp   UNCONN 0      0                                            *:59080        
 tcp   LISTEN 0      511                                  127.0.0.1:38374      0.0.0.0:*    users:(("code",pid=12218,fd=39))   
 tcp   LISTEN 0      4096                  100.76.192.22%tailscale0:53161      0.0.0.0:*                                       
 tcp   LISTEN 0      4096                                127.0.0.54:53         0.0.0.0:*                                       
-tcp   LISTEN 0      512                                  127.0.0.1:39483      0.0.0.0:*    users:(("claude",pid=12578,fd=24)) 
 tcp   LISTEN 0      4096                                 127.0.0.1:9050       0.0.0.0:*                                       
 tcp   LISTEN 0      4096                                 127.0.0.1:631        0.0.0.0:*                                       
-tcp   LISTEN 0      512                                  127.0.0.1:33131      0.0.0.0:*    users:(("claude",pid=92888,fd=41)) 
 tcp   LISTEN 0      70                                   127.0.0.1:33060      0.0.0.0:*                                       
 tcp   LISTEN 0      50                                     0.0.0.0:445        0.0.0.0:*                                       
 tcp   LISTEN 0      4096                                   0.0.0.0:22         0.0.0.0:*                                       

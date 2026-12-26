@@ -43,6 +43,7 @@ TP_RESEAUX/
 │   └── captures/
 └── Projet_Mi_Parcours/
     ├── README.md
+    ├── Rapport_Projet_Mi_Parcours_GLSI.pdf
     ├── captures/
     ├── configurations/
     ├── preuves/
