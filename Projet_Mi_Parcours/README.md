@@ -9,6 +9,18 @@
 
 ---
 
+> **Note sur les captures d'écran.** Les figures référencées dans ce rapport sont à insérer
+> dans `captures/`. Les preuves correspondantes existent déjà sous forme de **sorties de
+> commandes horodatées**, dans `preuves/` : elles sont plus complètes que des images,
+> puisqu'elles montrent la commande exacte et son résultat intégral. Le détail de chaque
+> capture à produire, avec la commande qui la génère, est dans `CAPTURES-A-PRENDRE-OMAR.md`.
+>
+> L'hôte étant sous GNOME/Wayland, l'API Screenshot est réservée au Shell et
+> `gnome-screenshot` échoue en repli X11 : les captures doivent être prises manuellement
+> avec la touche Impr. écran.
+
+---
+
 ## Sommaire
 
 1. [Introduction et objectifs](#1-introduction-et-objectifs)
