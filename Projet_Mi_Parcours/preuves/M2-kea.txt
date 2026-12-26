@@ -1,0 +1,75 @@
+### Mission 2 - Preuves Kea DHCPv4 - 2026-12-26T00:37:11+00:00
+
+--- Syntaxe validee (sous l'utilisateur _kea) ---
+2026-12-26 00:37:11.219 WARN  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_MT_DISABLED_QUEUE_CONTROL disabling dhcp queue control when multi-threading is enabled.
+2026-12-26 00:37:11.219 WARN  [kea-dhcp4.dhcp4/104416.132533614972032] DHCP4_RESERVATIONS_LOOKUP_FIRST_ENABLED Multi-threading is enabled and host reservations lookup is always performed first.
+2026-12-26 00:37:11.220 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been added to configuration: 192.168.50.0/24 with params: t1=7200, t2=12600, valid-lifetime=14400
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_CFGMGR_SOCKET_TYPE_SELECT using socket type raw
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_CFGMGR_SOCKET_TYPE_SELECT using socket type raw
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_CFGMGR_ADD_IFACE listening on interface virbr-glsi
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_LEASE_MGR_BACKENDS_REGISTERED the following lease backend types are available: memfile
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.hosts/104416.132533614972032] HOSTS_BACKENDS_REGISTERED the following host backend types are available: 
+2026-12-26 00:37:11.221 INFO  [kea-dhcp4.dhcpsrv/104416.132533614972032] DHCPSRV_FORENSIC_BACKENDS_REGISTERED the following forensic backend types are available: 
+2026-12-26 00:37:11.222 INFO  [kea-dhcp4.database/104416.132533614972032] CONFIG_BACKENDS_REGISTERED the following config backend types are available: 
+
+--- Etat du service ---
+● kea-dhcp4-server.service - Kea IPv4 DHCP daemon
+     Loaded: loaded (/usr/lib/systemd/system/kea-dhcp4-server.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 00:37:09 GMT; 2s ago
+ Invocation: 261166b734a747e7bd98896fdd89b2b5
+       Docs: man:kea-dhcp4(8)
+   Main PID: 104391 (kea-dhcp4)
+      Tasks: 13 (limit: 15141)
+     Memory: 2.6M (peak: 3.3M)
+        CPU: 100ms
+     CGroup: /system.slice/kea-dhcp4-server.service
+             └─104391 /usr/sbin/kea-dhcp4 -c /etc/kea/kea-dhcp4.conf
+
+
+--- Port 67 en ecoute ---
+UNCONN 0      0                               0.0.0.0%virbr0:67         0.0.0.0:*    users:(("dnsmasq",pid=2522,fd=3))        
+
+--- Baux attribues ---
+address,hwaddr,client_id,valid_lifetime,expire,subnet_id,fqdn_fwd,fqdn_rev,hostname,state,user_context,pool_id
+
+--- Journal Kea ---
+2026-12-26 00:33:01.232 INFO  [kea-dhcp4.database/103514.132386962898048] CONFIG_BACKENDS_REGISTERED the following config backend types are available: 
+2026-12-26 00:33:01.232 INFO  [kea-dhcp4.dhcp4/103514.132386962898048] DHCP4_CONFIG_COMPLETE DHCPv4 server has completed configuration: added IPv4 subnets: 1; DDNS: disabled
+2026-12-26 00:33:01.235 INFO  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_MEMFILE_DB opening memory file lease database: lfc-interval=3600 name=/var/lib/kea/kea-leases4.csv type=memfile universe=4
+2026-12-26 00:33:01.235 INFO  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_MEMFILE_LEASE_FILE_LOAD loading leases from file /var/lib/kea/kea-leases4.csv
+2026-12-26 00:33:01.235 INFO  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_MEMFILE_EXTRACT_EXTENDED_INFO4 extracting extended info saw 0 leases, extended info sanity checks modified 0 / updated 0 leases and 0 leases have relay or remote id
+2026-12-26 00:33:01.235 INFO  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_MEMFILE_LFC_SETUP setting up the Lease File Cleanup interval to 3600 sec
+2026-12-26 00:33:01.235 WARN  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_MULTIPLE_RAW_SOCKETS_PER_IFACE current configuration will result in opening multiple broadcast capable sockets on some interfaces and some DHCP messages may be duplicated
+2026-12-26 00:33:01.236 WARN  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_OPEN_SOCKET_FAIL failed to open socket: Failed to open socket on interface virbr-glsi, reason: failed to bind fallback socket to address 192.168.50.1, port 67, reason: Address already in use - is another DHCP server running?
+2026-12-26 00:33:01.236 WARN  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_OPEN_SOCKET_FAIL failed to open socket: Failed to open socket on interface virbr-glsi, reason: failed to bind fallback socket to address 192.168.50.10, port 67, reason: Address already in use - is another DHCP server running?
+2026-12-26 00:33:01.236 INFO  [kea-dhcp4.dhcp4/103514.132386962898048] DHCP4_OPEN_SOCKETS_FAILED maximum number of open service sockets attempts: 0, has been exhausted without success
+2026-12-26 00:33:01.236 WARN  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_NO_SOCKETS_OPEN no interface configured to listen to DHCP traffic
+2026-12-26 00:33:01.236 INFO  [kea-dhcp4.dhcpsrv/103514.132386962898048] DHCPSRV_CFGMGR_USE_ALLOCATOR using the iterative allocator for V4 leases in subnet 192.168.50.0/24
+2026-12-26 00:33:01.237 INFO  [kea-dhcp4.dhcp4/103514.132386962898048] DHCP4_MULTI_THREADING_INFO enabled: yes, number of threads: 8, queue size: 64
+2026-12-26 00:33:01.237 INFO  [kea-dhcp4.dhcp4/103514.132386962898048] DHCP4_STARTED Kea DHCPv4 server version 3.0.3 started
+2026-12-26 00:37:08.994 INFO  [kea-dhcp4.commands/103514.132386962898048] COMMAND_RECEIVED Received command 'shutdown'
+2026-12-26 00:37:08.997 INFO  [kea-dhcp4.dhcp4/103514.132386962898048] DHCP4_SHUTDOWN server shutdown
+2026-12-26 00:37:09.115 WARN  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MT_DISABLED_QUEUE_CONTROL disabling dhcp queue control when multi-threading is enabled.
+2026-12-26 00:37:09.116 WARN  [kea-dhcp4.dhcp4/104391.138449881648256] DHCP4_RESERVATIONS_LOOKUP_FIRST_ENABLED Multi-threading is enabled and host reservations lookup is always performed first.
+2026-12-26 00:37:09.116 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been added to configuration: 192.168.50.0/24 with params: t1=7200, t2=12600, valid-lifetime=14400
+2026-12-26 00:37:09.117 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_CFGMGR_SOCKET_TYPE_SELECT using socket type raw
+2026-12-26 00:37:09.118 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_CFGMGR_SOCKET_TYPE_SELECT using socket type raw
+2026-12-26 00:37:09.118 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_CFGMGR_ADD_IFACE listening on interface virbr-glsi
+2026-12-26 00:37:09.118 INFO  [kea-dhcp4.commands/104391.138449881648256] COMMAND_ACCEPTOR_START Starting to accept connections via unix domain socket bound to /run/kea/kea4-ctrl-socket
+2026-12-26 00:37:09.119 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_LEASE_MGR_BACKENDS_REGISTERED the following lease backend types are available: memfile
+2026-12-26 00:37:09.119 INFO  [kea-dhcp4.hosts/104391.138449881648256] HOSTS_BACKENDS_REGISTERED the following host backend types are available: 
+2026-12-26 00:37:09.119 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_FORENSIC_BACKENDS_REGISTERED the following forensic backend types are available: 
+2026-12-26 00:37:09.119 INFO  [kea-dhcp4.database/104391.138449881648256] CONFIG_BACKENDS_REGISTERED the following config backend types are available: 
+2026-12-26 00:37:09.119 INFO  [kea-dhcp4.dhcp4/104391.138449881648256] DHCP4_CONFIG_COMPLETE DHCPv4 server has completed configuration: added IPv4 subnets: 1; DDNS: disabled
+2026-12-26 00:37:09.127 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MEMFILE_DB opening memory file lease database: lfc-interval=3600 name=/var/lib/kea/kea-leases4.csv type=memfile universe=4
+2026-12-26 00:37:09.127 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MEMFILE_LEASE_FILE_LOAD loading leases from file /var/lib/kea/kea-leases4.csv
+2026-12-26 00:37:09.128 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MEMFILE_EXTRACT_EXTENDED_INFO4 extracting extended info saw 0 leases, extended info sanity checks modified 0 / updated 0 leases and 0 leases have relay or remote id
+2026-12-26 00:37:09.128 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MEMFILE_LFC_SETUP setting up the Lease File Cleanup interval to 3600 sec
+2026-12-26 00:37:09.128 WARN  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_MULTIPLE_RAW_SOCKETS_PER_IFACE current configuration will result in opening multiple broadcast capable sockets on some interfaces and some DHCP messages may be duplicated
+2026-12-26 00:37:09.129 WARN  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_OPEN_SOCKET_FAIL failed to open socket: Failed to open socket on interface virbr-glsi, reason: failed to bind fallback socket to address 192.168.50.1, port 67, reason: Address already in use - is another DHCP server running?
+2026-12-26 00:37:09.129 WARN  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_OPEN_SOCKET_FAIL failed to open socket: Failed to open socket on interface virbr-glsi, reason: failed to bind fallback socket to address 192.168.50.10, port 67, reason: Address already in use - is another DHCP server running?
+2026-12-26 00:37:09.129 INFO  [kea-dhcp4.dhcp4/104391.138449881648256] DHCP4_OPEN_SOCKETS_FAILED maximum number of open service sockets attempts: 0, has been exhausted without success
+2026-12-26 00:37:09.129 WARN  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_NO_SOCKETS_OPEN no interface configured to listen to DHCP traffic
+2026-12-26 00:37:09.130 INFO  [kea-dhcp4.dhcpsrv/104391.138449881648256] DHCPSRV_CFGMGR_USE_ALLOCATOR using the iterative allocator for V4 leases in subnet 192.168.50.0/24
+2026-12-26 00:37:09.131 INFO  [kea-dhcp4.dhcp4/104391.138449881648256] DHCP4_MULTI_THREADING_INFO enabled: yes, number of threads: 8, queue size: 64
+2026-12-26 00:37:09.132 INFO  [kea-dhcp4.dhcp4/104391.138449881648256] DHCP4_STARTED Kea DHCPv4 server version 3.0.3 started

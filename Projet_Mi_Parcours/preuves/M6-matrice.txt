@@ -1,0 +1,41 @@
+### Mission 6 - Matrice de controle des acces - 2026-12-26T00:55:08+00:00
+Serveur teste par FQDN : //fichiers.glsi.local
+
+Legende :  LECT+ECRIT = lecture et creation de fichier possibles
+           LECTURE    = lecture seule (ecriture refusee par Samba)
+           REFUSE     = ni listage ni ouverture
+
+COMPTE       Direction    Projets      Comptabilite   Administratif  Commun      
+------------ ------------ ------------ -------------- -------------- ------------
+dir01        LECT+ECRIT   LECTURE      REFUSE         LECTURE        LECT+ECRIT  
+dir02        LECT+ECRIT   LECTURE      REFUSE         LECTURE        LECT+ECRIT  
+dev01        REFUSE       LECT+ECRIT   REFUSE         REFUSE         LECT+ECRIT  
+dev02        REFUSE       LECT+ECRIT   REFUSE         REFUSE         LECT+ECRIT  
+compta01     REFUSE       REFUSE       LECT+ECRIT     REFUSE         LECT+ECRIT  
+compta02     REFUSE       REFUSE       LECT+ECRIT     REFUSE         LECT+ECRIT  
+admin01      REFUSE       REFUSE       REFUSE         LECT+ECRIT     LECT+ECRIT  
+admin02      REFUSE       REFUSE       REFUSE         LECT+ECRIT     LECT+ECRIT  
+support01    REFUSE       REFUSE       REFUSE         REFUSE         LECT+ECRIT  
+support02    REFUSE       REFUSE       REFUSE         REFUSE         LECT+ECRIT  
+
+--- Journaux Samba des refus ---
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
+  make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED

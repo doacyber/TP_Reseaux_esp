@@ -1,0 +1,32 @@
+// /etc/bind/named.conf.options
+// BIND9 - serveur DNS interne de SMARTTECH (glsi.local)
+
+acl "reseau-labo" {
+    127.0.0.0/8;
+    192.168.50.0/24;      // reseau isole du labo
+    100.64.0.0/10;        // plage Tailscale (poste Windows du binome)
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // On ecoute sur l'adresse de srv-glsi et sur l'adresse Tailscale,
+    // jamais sur l'uplink Wi-Fi : le labo ne doit pas etre expose.
+    listen-on { 127.0.0.1; 192.168.50.10; 100.76.192.22; };
+    listen-on-v6 { none; };
+
+    // Recursion reservee aux clients du labo (un resolveur ouvert est
+    // exploitable en amplification DNS).
+    recursion yes;
+    allow-recursion { reseau-labo; };
+    allow-query     { reseau-labo; };
+
+    // Pas de transfert de zone vers l'exterieur par defaut.
+    allow-transfer { none; };
+
+    // Resolution des noms publics deleguee a un relais.
+    forwarders { 1.1.1.1; 8.8.8.8; };
+    forward only;
+
+    dnssec-validation no;   // zone interne .local non signee
+};

@@ -1,0 +1,116 @@
+Deploiement srv-glsi - 2026-12-26T00:47:11+00:00
+
+### 1/7  (deja fait, saute)
+
+### 2/7  (deja fait, saute)
+
+### 3/7  (deja fait, saute)
+
+### 4/7  (deja fait, saute)
+
+############################################################
+###  5/7  Partages Samba
+############################################################
+== 1/5 Sauvegarde de la configuration actuelle ==
+'/etc/samba/smb.conf' -> '/etc/samba/smb.conf.bak-20261226-004711'
+== 2/5 Deploiement ==
+== 3/5 Controle de syntaxe AVANT redemarrage ==
+Load smb config files from /etc/samba/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+   testparm : OK
+== 4/5 Redemarrage ==
+Synchronizing state of smbd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable smbd
+Synchronizing state of nmbd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nmbd
+● smbd.service - Samba SMB Daemon
+     Loaded: loaded (/usr/lib/systemd/system/smbd.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 00:47:11 GMT; 4s ago
+ Invocation: 06778f17a9b341e4ab0bbbea43222c9f
+       Docs: man:smbd(8)
+             man:samba(7)
+             man:smb.conf(5)
+   Main PID: 108304 (smbd)
+     Status: "smbd: ready to serve connections..."
+      Tasks: 3 (limit: 15141)
+     Memory: 7.7M (peak: 9M)
+        CPU: 122ms
+== 5/5 Preuves ==
+
+>> Preuves : /home/doa/.config/Claude/scratch-workspaces/5cece3e2-110b-45b1-acdf-fc7ee5be056e/edd3ff97-2127-4ffa-86ae-fca233e46005/scratch-2026-12-25-a80088/projet-glsi/04-samba/../07-tests/preuves/
+
+Si un acces est refuse, lire le journal du client concerne :
+   sudo tail -f /var/log/samba/log.<nom-ou-ip-du-client>
+   [OK] 5 partages declares, smbd actif
+
+############################################################
+###  6/7  cifs-utils et montage CIFS par FQDN
+############################################################
+Lecture des listes de paquets…
+Construction de l'arbre des dépendances…
+Lecture des informations d'état…
+Résolution des dépendances  …
+Les paquets supplémentaires suivants seront installés : 
+  keyutils
+Paquets suggérés :
+  winbind
+Les NOUVEAUX paquets suivants seront installés :
+  cifs-utils keyutils
+0 mis à jour, 2 nouvellement installés, 0 à enlever et 3 non mis à jour.
+Il est nécessaire de prendre 162 ko dans les archives.
+Après cette opération, 535 ko d'espace disque supplémentaires seront utilisés.
+Réception de : 1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 cifs-utils amd64 2:7.4-1ubuntu0.26.04.4 [105 kB]
+Réception de : 2 http://archive.ubuntu.com/ubuntu resolute/main amd64 keyutils amd64 1.6.3-6ubuntu3 [56,8 kB]
+162 ko réceptionnés en 1s (186 ko/s)
+Sélection du paquet cifs-utils précédemment désélectionné.
+(Lecture de la base de données... (Lecture de la base de données... 5%(Lecture de la base de données... 10%(Lecture de la base de données... 15%(Lecture de la base de données... 20%(Lecture de la base de données... 25%(Lecture de la base de données... 30%(Lecture de la base de données... 35%(Lecture de la base de données... 40%(Lecture de la base de données... 45%(Lecture de la base de données... 50%(Lecture de la base de données... 55%(Lecture de la base de données... 60%(Lecture de la base de données... 65%(Lecture de la base de données... 70%(Lecture de la base de données... 75%(Lecture de la base de données... 80%(Lecture de la base de données... 85%(Lecture de la base de données... 90%(Lecture de la base de données... 95%(Lecture de la base de données... 100%(Lecture de la base de données... 353949 fichiers et répertoires déjà installés.)
+Préparation du dépaquetage de .../cifs-utils_2%3a7.4-1ubuntu0.26.04.4_amd64.deb ...
+Dépaquetage de cifs-utils (2:7.4-1ubuntu0.26.04.4) ...
+Sélection du paquet keyutils précédemment désélectionné.
+Préparation du dépaquetage de .../keyutils_1.6.3-6ubuntu3_amd64.deb ...
+Dépaquetage de keyutils (1.6.3-6ubuntu3) ...
+Paramétrage de cifs-utils (2:7.4-1ubuntu0.26.04.4) ...
+update-alternatives: utilisation de « /usr/lib/x86_64-linux-gnu/cifs-utils/idmapwb.so » pour fournir « /etc/cifs-utils/idmap-plugin » (idmap-plugin) en mode automatique
+Paramétrage de keyutils (1.6.3-6ubuntu3) ...
+Traitement des actions différées (« triggers ») pour man-db (2.13.1-1build1) ...
+   [OK] fichier d'identifiants /root/.smbcredentials-dev01 (chmod 600)
+TARGET       SOURCE                       FSTYPE OPTIONS
+/mnt/projets //projets.glsi.local/Projets cifs   rw,relatime,vers=3.0,cache=strict,upcall_target=app,username=dev01,domain=GLSI,uid=1009,forceuid,gid=1009,forcegid,addr=192.168.50.10,file_mode=0755,dir_mode=0755,iocharset=utf8,soft,nounix,serverino,mapposix,reparse=nfs,nativesocket,symlink=native,rsize=4194304,wsize=4194304,bsize=1048576,echo_interval=60,actimeo=1,closetimeo=1
+   [OK] montage CIFS temporaire par FQDN
+   [OK] montage persistant valide par mount -a
+total 4
+-rwxr-xr-x 1 dev01 Developpeurs 65 Dec 26 00:47 preuve-linux.txt
+   [OK] ecriture dans le partage Projets
+
+############################################################
+###  7/7  Subnet router Tailscale
+############################################################
+   [OK] route 192.168.50.0/24 annoncee - A APPROUVER dans la console admin
+
+############################################################
+###  RECAPITULATIF
+############################################################
+glsi-lab                   1 actif
+srv-glsi                   192.168.50.1/24
+kea-dhcp4-server           active
+named                      active
+smbd                       active
+ssh                        inactive
+FQDN resolus               8/8
+comptes Samba              11
+montage CIFS               /mnt/projets 
+port noVNC                 websockify non lance
+
+Journal complet : /home/doa/.config/Claude/scratch-workspaces/5cece3e2-110b-45b1-acdf-fc7ee5be056e/edd3ff97-2127-4ffa-86ae-fca233e46005/scratch-2026-12-25-a80088/projet-glsi/07-tests/preuves/deploiement-20261226-004711.log
+Mots de passe   : sudo cat /root/glsi-secrets.txt   (ne jamais recopier dans le rapport)
+
+RESTE A FAIRE A LA MAIN :
+  1. Approuver la route 192.168.50.0/24 dans la console admin Tailscale
+     (Machines > noob > Edit route settings)
+  2. Console admin Tailscale > DNS > Add nameserver > Custom :
+     100.76.192.22, restreint au domaine glsi.local
+  3. Donner le feu vert au binome pour les etapes 3 a 8

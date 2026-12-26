@@ -1,0 +1,22 @@
+// /etc/bind/named.conf.local
+// Declaration des zones du domaine interne glsi.local
+
+// --- Zone directe : nom -> adresse ---------------------------------
+zone "glsi.local" {
+    type master;
+    file "/etc/bind/zones/db.glsi.local";
+    allow-update { none; };          // mises a jour manuelles uniquement
+    allow-transfer { none; };
+};
+
+// --- Zone inverse : adresse -> nom ----------------------------------
+// 192.168.50.0/24  ->  50.168.192.in-addr.arpa
+// L'ordre des octets est inverse car la hierarchie DNS va du plus
+// specifique (a gauche) au plus general (a droite), alors qu'une adresse
+// IPv4 s'ecrit du plus general au plus specifique.
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.50";
+    allow-update { none; };
+    allow-transfer { none; };
+};

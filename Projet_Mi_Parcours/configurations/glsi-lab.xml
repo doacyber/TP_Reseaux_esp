@@ -1,0 +1,7 @@
+<network>
+  <name>glsi-lab</name>
+  <bridge name='virbr-glsi' stp='on' delay='0'/>
+  <!-- Pas de <forward> : reseau isole, aucun acces vers le reseau reel.
+       Pas de <dhcp> : les baux sont distribues par Kea DHCPv4. -->
+  <ip address='192.168.50.1' netmask='255.255.255.0'/>
+</network>

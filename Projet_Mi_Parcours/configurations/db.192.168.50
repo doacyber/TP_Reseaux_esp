@@ -1,0 +1,25 @@
+;
+; /etc/bind/zones/db.192.168.50
+; Zone inverse du sous-reseau 192.168.50.0/24
+; La resolution inverse repond a la question "quel nom porte cette IP ?".
+; Elle est interrogee par les services qui journalisent un nom plutot
+; qu'une adresse (sshd, smbd, outils de supervision) et sert de controle
+; de coherence de la zone directe.
+;
+; Un seul PTR par adresse : on nomme la machine, pas ses alias de service.
+;
+$TTL    604800
+@       IN      SOA     srv-glsi.glsi.local. admin.glsi.local. (
+                        2026122501     ; Serial
+                             604800    ; Refresh
+                              86400    ; Retry
+                            2419200    ; Expire
+                             604800 )  ; Negative Cache TTL
+
+@       IN      NS      srv-glsi.glsi.local.
+
+; 192.168.50.10 -> srv-glsi.glsi.local.
+10      IN      PTR     srv-glsi.glsi.local.
+
+; Poste client a reservation DHCP
+22      IN      PTR     pc-dev01.glsi.local.

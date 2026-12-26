@@ -1,0 +1,145 @@
+### Mission 5.1 / 5.2 - Comptes, groupes et permissions - 2026-12-26T00:42:30+00:00
+
+--- Groupes et membres ---
+Direction        
+Developpeurs     
+Comptabilite     
+Administration   
+Support          
+Collaborateurs   dir01,dir02,dev01,dev02,compta01,compta02,admin01,admin02,support01,support02
+
+--- Comptes systeme ---
+uid=1007(dir01) gid=1008(Direction) groups=1008(Direction),1013(Collaborateurs)
+uid=1008(dir02) gid=1008(Direction) groups=1008(Direction),1013(Collaborateurs)
+uid=1009(dev01) gid=1009(Developpeurs) groups=1009(Developpeurs),1013(Collaborateurs)
+uid=1010(dev02) gid=1009(Developpeurs) groups=1009(Developpeurs),1013(Collaborateurs)
+uid=1011(compta01) gid=1010(Comptabilite) groups=1010(Comptabilite),1013(Collaborateurs)
+uid=1012(compta02) gid=1010(Comptabilite) groups=1010(Comptabilite),1013(Collaborateurs)
+uid=1013(admin01) gid=1011(Administration) groups=1011(Administration),1013(Collaborateurs)
+uid=1014(admin02) gid=1011(Administration) groups=1011(Administration),1013(Collaborateurs)
+uid=1015(support01) gid=1012(Support) groups=1012(Support),1013(Collaborateurs)
+uid=1016(support02) gid=1012(Support) groups=1012(Support),1013(Collaborateurs)
+uid=1017(admin_glsi) gid=1017(admin_glsi) groups=1017(admin_glsi),27(sudo)
+
+--- Comptes Samba (pdbedit) ---
+Unix username:        doa
+Account Flags:        [U          ]
+Unix username:        dir02
+Account Flags:        [U          ]
+Unix username:        dev02
+Account Flags:        [U          ]
+Unix username:        dir01
+Account Flags:        [U          ]
+Unix username:        dev01
+Account Flags:        [U          ]
+Unix username:        compta01
+Account Flags:        [U          ]
+Unix username:        compta02
+Account Flags:        [U          ]
+Unix username:        admin01
+Account Flags:        [U          ]
+Unix username:        admin02
+Account Flags:        [U          ]
+Unix username:        support01
+Account Flags:        [U          ]
+Unix username:        support02
+Account Flags:        [U          ]
+
+--- Arborescence et permissions ---
+drwxr-xr-x  7 root root           4096 Dec 26 00:42 /srv/partages
+drwxrws---+ 2 root Administration 4096 Dec 26 00:42 /srv/partages/Administratif
+drwxrws---+ 2 root Collaborateurs 4096 Dec 26 00:42 /srv/partages/Commun
+drwxrws---+ 2 root Comptabilite   4096 Dec 26 00:42 /srv/partages/Comptabilite
+drwxrws---+ 2 root Direction      4096 Dec 26 00:42 /srv/partages/Direction
+drwxrws---+ 2 root Developpeurs   4096 Dec 26 00:42 /srv/partages/Projets
+
+--- ACL detaillees ---
+=== /srv/partages/Administratif ===
+# file: /srv/partages/Administratif
+# owner: root
+# group: Administration
+# flags: -s-
+user::rwx
+group::rwx
+group:Direction:r-x
+group:Administration:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:Direction:r-x
+default:group:Administration:rwx
+default:mask::rwx
+default:other::---
+
+
+=== /srv/partages/Commun ===
+# file: /srv/partages/Commun
+# owner: root
+# group: Collaborateurs
+# flags: -s-
+user::rwx
+group::rwx
+group:Collaborateurs:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:Collaborateurs:rwx
+default:mask::rwx
+default:other::---
+
+
+=== /srv/partages/Comptabilite ===
+# file: /srv/partages/Comptabilite
+# owner: root
+# group: Comptabilite
+# flags: -s-
+user::rwx
+group::rwx
+group:Comptabilite:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:Comptabilite:rwx
+default:mask::rwx
+default:other::---
+
+
+=== /srv/partages/Direction ===
+# file: /srv/partages/Direction
+# owner: root
+# group: Direction
+# flags: -s-
+user::rwx
+group::rwx
+group:Direction:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:Direction:rwx
+default:mask::rwx
+default:other::---
+
+
+=== /srv/partages/Projets ===
+# file: /srv/partages/Projets
+# owner: root
+# group: Developpeurs
+# flags: -s-
+user::rwx
+group::rwx
+group:Direction:r-x
+group:Developpeurs:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:Direction:r-x
+default:group:Developpeurs:rwx
+default:mask::rwx
+default:other::---
+
+

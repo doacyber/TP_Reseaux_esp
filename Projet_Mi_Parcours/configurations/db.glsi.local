@@ -1,0 +1,40 @@
+;
+; /etc/bind/zones/db.glsi.local
+; Zone directe du domaine interne de SMARTTECH INFORMATIQUE
+; Serie : AAAAMMJJNN  -- A INCREMENTER A CHAQUE MODIFICATION
+;
+$TTL    604800
+@       IN      SOA     srv-glsi.glsi.local. admin.glsi.local. (
+                        2026122501     ; Serial
+                             604800    ; Refresh  (7 j)
+                              86400    ; Retry    (1 j)
+                            2419200    ; Expire   (28 j)
+                             604800 )  ; Negative Cache TTL
+
+; ---------- Serveur de noms de la zone ----------
+@       IN      NS      srv-glsi.glsi.local.
+
+; ---------- Machine serveur (seul A reellement "physique") ----------
+srv-glsi        IN      A       192.168.50.10
+
+; ---------- Noms de service, exiges par la section 5 du sujet ----------
+; Le sujet demande des enregistrements de type A : ils pointent donc tous
+; vers l'adresse du serveur. Des CNAME seraient equivalents a l'usage,
+; mais on reste sur des A pour coller a la consigne.
+dns             IN      A       192.168.50.10
+dhcp            IN      A       192.168.50.10
+fichiers        IN      A       192.168.50.10
+projets         IN      A       192.168.50.10
+comptabilite    IN      A       192.168.50.10
+administratif   IN      A       192.168.50.10
+
+; ---------- Postes clients ----------
+; pc-direction = poste "Pape_Moussa", Windows 11 Professionnel (10.0.26200).
+; Il est joint par Tailscale et non par le reseau isole : son A porte donc
+; son adresse Tailscale (verifiee le 26/12/2026, cote binome).
+; C'est la seule entorse au plan d'adressage, justifiee dans le rapport.
+; RDP actif avec NLA, compte de test : tpuser
+pc-direction    IN      A       100.70.54.121
+
+; Poste client Linux de demonstration (reservation DHCP .22)
+pc-dev01        IN      A       192.168.50.22

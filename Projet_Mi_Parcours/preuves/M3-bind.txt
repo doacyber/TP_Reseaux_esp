@@ -1,0 +1,54 @@
+### Mission 3 - Preuves BIND9 - 2026-12-26T00:38:15+00:00
+
+--- named-checkconf / named-checkzone ---
+named.conf : OK
+zone glsi.local/IN: loaded serial 2026122501
+OK
+zone 50.168.192.in-addr.arpa/IN: loaded serial 2026122501
+OK
+
+--- Resolution DIRECTE (les 7 noms du sujet + les postes) ---
+srv-glsi.glsi.local          -> 192.168.50.10
+dns.glsi.local               -> 192.168.50.10
+dhcp.glsi.local              -> 192.168.50.10
+fichiers.glsi.local          -> 192.168.50.10
+projets.glsi.local           -> 192.168.50.10
+comptabilite.glsi.local      -> 192.168.50.10
+administratif.glsi.local     -> 192.168.50.10
+pc-direction.glsi.local      -> 100.70.54.121
+pc-dev01.glsi.local          -> 192.168.50.22
+
+--- Resolution INVERSE ---
+192.168.50.10    -> srv-glsi.glsi.local.
+192.168.50.22    -> pc-dev01.glsi.local.
+
+--- Enregistrements SOA et NS ---
+glsi.local.		604800	IN	SOA	srv-glsi.glsi.local. admin.glsi.local. 2026122501 604800 86400 2419200 604800
+glsi.local.		604800	IN	NS	srv-glsi.glsi.local.
+
+--- Journal BIND ---
+déc. 26 00:38:13 noob named[105334]: zone 28.172.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 29.172.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 30.172.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 31.172.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 2.0.192.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 168.192.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 100.51.198.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 113.0.203.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 255.255.255.255.IN-ADDR.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 8.B.D.0.1.0.0.2.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone D.F.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 8.E.F.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone 9.E.F.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone A.E.F.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone B.E.F.IP6.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: zone RESOLVER.ARPA/IN: (primary) removed
+déc. 26 00:38:13 noob named[105334]: reloading configuration succeeded
+déc. 26 00:38:13 noob named[105334]: reloading zones succeeded
+déc. 26 00:38:13 noob named[105334]: zone 50.168.192.in-addr.arpa/IN: loaded serial 2026122501
+déc. 26 00:38:13 noob named[105334]: zone glsi.local/IN: loaded serial 2026122501
+déc. 26 00:38:13 noob named[105334]: all zones loaded
+déc. 26 00:38:13 noob named[105334]: FIPS mode is disabled
+déc. 26 00:38:13 noob named[105334]: running

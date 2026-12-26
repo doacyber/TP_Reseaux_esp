@@ -1,0 +1,379 @@
+############ FICHE DE DIAGNOSTIC INITIAL ############
+Date      : 2026-12-26T00:22:43+00:00
+Machine   : noob / noob
+OS        : Ubuntu 26.04.1 LTS
+Noyau     : 7.0.0-48-generic
+
+===== 1. Interfaces et adressage =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s31f6        DOWN           
+wlp58s0          UP             192.168.1.74/24 2001:4278:19:d799:3492:6962:e3a2:8a9e/64 2001:4278:19:d799:5277:9461:eaa1:bac9/64 fe80::f36f:6a95:785a:80c2/64 
+tailscale0       UNKNOWN        100.76.192.22/32 fd7a:115c:a1e0::352b:c017/128 fe80::5f1d:5473:4735:db84/64 
+virbr0           DOWN           192.168.122.1/24 
+enx0ac7292ab36b  DOWN           
+
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp0s31f6: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN group default qlen 1000
+    link/ether 38:22:e2:cc:8b:8f brd ff:ff:ff:ff:ff:ff
+3: wlp58s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 84:c5:a6:79:55:72 brd ff:ff:ff:ff:ff:ff
+    altname wlx84c5a6795572
+    inet 192.168.1.74/24 brd 192.168.1.255 scope global dynamic noprefixroute wlp58s0
+       valid_lft 68058sec preferred_lft 68058sec
+    inet6 2001:4278:19:d799:3492:6962:e3a2:8a9e/64 scope global temporary dynamic 
+       valid_lft 436sec preferred_lft 436sec
+    inet6 2001:4278:19:d799:5277:9461:eaa1:bac9/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 436sec preferred_lft 436sec
+    inet6 fe80::f36f:6a95:785a:80c2/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+4: tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN group default qlen 500
+    link/none 
+    inet 100.76.192.22/32 scope global tailscale0
+       valid_lft forever preferred_lft forever
+    inet6 fd7a:115c:a1e0::352b:c017/128 scope global 
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5f1d:5473:4735:db84/64 scope link stable-privacy proto kernel_ll 
+       valid_lft forever preferred_lft forever
+5: virbr0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default qlen 1000
+    link/ether 52:54:00:fb:ed:bd brd ff:ff:ff:ff:ff:ff
+    inet 192.168.122.1/24 brd 192.168.122.255 scope global virbr0
+       valid_lft forever preferred_lft forever
+7: enx0ac7292ab36b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN group default qlen 1000
+    link/ether 0a:c7:29:2a:b3:6b brd ff:ff:ff:ff:ff:ff
+
+----- Table de routage -----
+default via 192.168.1.1 dev wlp58s0 proto dhcp src 192.168.1.74 metric 600 
+192.168.1.0/24 dev wlp58s0 proto kernel scope link src 192.168.1.74 metric 600 
+192.168.122.0/24 dev virbr0 proto kernel scope link src 192.168.122.1 linkdown 
+
+----- Resolveurs DNS utilises -----
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s31f6)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+     Default Route: no
+
+Link 3 (wlp58s0)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.1.1
+       DNS Servers: 192.168.1.1 fe80::2eb6:c2ff:fe5b:ac60
+        DNS Domain: home
+     Default Route: yes
+
+Link 4 (tailscale0)
+    Current Scopes: DNS
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 100.100.100.100
+       DNS Servers: 100.100.100.100 fd7a:115c:a1e0::53
+        DNS Domain: tail7c4f7c.ts.net ~0.e.1.a.c.5.1.1.a.7.d.f.ip6.arpa
+                    ~100.100.in-addr.arpa ~101.100.in-addr.arpa
+                    ~102.100.in-addr.arpa ~103.100.in-addr.arpa
+                    ~104.100.in-addr.arpa ~105.100.in-addr.arpa
+                    ~106.100.in-addr.arpa ~107.100.in-addr.arpa
+                    ~108.100.in-addr.arpa ~109.100.in-addr.arpa
+                    ~110.100.in-addr.arpa ~111.100.in-addr.arpa
+                    ~112.100.in-addr.arpa ~113.100.in-addr.arpa
+                    ~114.100.in-addr.arpa ~115.100.in-addr.arpa
+                    ~116.100.in-addr.arpa ~117.100.in-addr.arpa
+                    ~118.100.in-addr.arpa ~119.100.in-addr.arpa
+                    ~120.100.in-addr.arpa ~121.100.in-addr.arpa
+                    ~122.100.in-addr.arpa ~123.100.in-addr.arpa
+                    ~124.100.in-addr.arpa ~125.100.in-addr.arpa
+                    ~126.100.in-addr.arpa ~127.100.in-addr.arpa
+                    ~64.100.in-addr.arpa ~65.100.in-addr.arpa
+                    ~66.100.in-addr.arpa ~67.100.in-addr.arpa
+                    ~68.100.in-addr.arpa ~69.100.in-addr.arpa
+                    ~70.100.in-addr.arpa ~71.100.in-addr.arpa
+                    ~72.100.in-addr.arpa ~73.100.in-addr.arpa
+                    ~74.100.in-addr.arpa ~75.100.in-addr.arpa
+                    ~76.100.in-addr.arpa ~77.100.in-addr.arpa
+                    ~78.100.in-addr.arpa ~79.100.in-addr.arpa
+                    ~80.100.in-addr.arpa ~81.100.in-addr.arpa
+                    ~82.100.in-addr.arpa ~83.100.in-addr.arpa
+                    ~84.100.in-addr.arpa ~85.100.in-addr.arpa
+                    ~86.100.in-addr.arpa ~87.100.in-addr.arpa
+                    ~88.100.in-addr.arpa ~89.100.in-addr.arpa
+                    ~90.100.in-addr.arpa ~91.100.in-addr.arpa
+                    ~92.100.in-addr.arpa ~93.100.in-addr.arpa
+                    ~94.100.in-addr.arpa ~95.100.in-addr.arpa
+                    ~96.100.in-addr.arpa ~97.100.in-addr.arpa
+                    ~98.100.in-addr.arpa ~99.100.in-addr.arpa ~ts.net
+     Default Route: no
+
+Link 5 (virbr0)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+     Default Route: no
+
+Link 7 (enx0ac7292ab36b)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+     Default Route: no
+
+===== 2. Machines virtuelles (inventaire) =====
+ ID   Nom               État
+-------------------------------
+ -    client-dhcp-ns2   fermé
+ -    dns-client        fermé
+ -    dns-dhcp-kea      fermé
+ -    dns-srv-web       fermé
+ -    kali              fermé
+ -    srv-dhcp-ns1      fermé
+ -    winserver         fermé
+
+
+ Nom       État      Démarrage automatique   Persistant
+---------------------------------------------------------
+ default   actif     oui                     oui
+ tp-dhcp   inactif   non                     oui
+ tp-dns    inactif   non                     oui
+
+
+--- client-dhcp-ns2 ---
+ID :           -
+Nom :          client-dhcp-ns2
+UUID :         91670b6c-3b6f-4174-ac8d-91ac7b61e013
+Type de SE :   hvm
+État :        fermé
+CPU :          2
+Mémoire Max : 2097152 KiB
+Mémoire utilisée : 2097152 KiB
+ Interface   Type      Source    Modèle   MAC
+-------------------------------------------------------------
+ -           network   default   virtio   52:54:00:b6:ab:27
+ -           network   tp-dhcp   virtio   52:54:00:10:00:42
+ -           network   tp-dns    virtio   52:54:00:56:00:11
+
+
+--- dns-client ---
+ID :           -
+Nom :          dns-client
+UUID :         145574eb-5791-46d0-9ba4-692deff4aab8
+Type de SE :   hvm
+État :        fermé
+CPU :          1
+Mémoire Max : 262144 KiB
+Mémoire utilisée : 262144 KiB
+ Interface   Type      Source   Modèle   MAC
+------------------------------------------------------------
+ -           network   tp-dns   virtio   52:54:00:56:01:00
+
+
+--- dns-dhcp-kea ---
+ID :           -
+Nom :          dns-dhcp-kea
+UUID :         a9565a5d-f064-445f-95b8-f6a07f61be06
+Type de SE :   hvm
+État :        fermé
+CPU :          1
+Mémoire Max : 262144 KiB
+Mémoire utilisée : 262144 KiB
+ Interface   Type      Source   Modèle   MAC
+------------------------------------------------------------
+ -           network   tp-dns   virtio   52:54:00:56:00:05
+
+
+--- dns-srv-web ---
+ID :           -
+Nom :          dns-srv-web
+UUID :         5306e21a-f71a-46ad-bca4-86ab32f16da5
+Type de SE :   hvm
+État :        fermé
+CPU :          1
+Mémoire Max : 524288 KiB
+Mémoire utilisée : 524288 KiB
+ Interface   Type      Source   Modèle   MAC
+------------------------------------------------------------
+ -           network   tp-dns   virtio   52:54:00:56:00:20
+
+
+--- kali ---
+ID :           -
+Nom :          kali
+UUID :         09bd2f5a-8516-4c2c-a1b2-2c3376a167f1
+Type de SE :   hvm
+État :        fermé
+CPU :          2
+Mémoire Max : 4194304 KiB
+Mémoire utilisée : 4194304 KiB
+ Interface   Type      Source    Modèle   MAC
+-------------------------------------------------------------
+ -           network   default   virtio   52:54:00:c1:ff:4a
+
+
+--- srv-dhcp-ns1 ---
+ID :           -
+Nom :          srv-dhcp-ns1
+UUID :         81ce3cb1-c033-444a-a587-5daa1d1e426d
+Type de SE :   hvm
+État :        fermé
+CPU :          2
+Mémoire Max : 2097152 KiB
+Mémoire utilisée : 2097152 KiB
+ Interface   Type      Source    Modèle   MAC
+-------------------------------------------------------------
+ -           network   default   virtio   52:54:00:00:19:55
+ -           network   tp-dhcp   virtio   52:54:00:10:00:01
+ -           network   tp-dns    virtio   52:54:00:56:00:10
+
+
+--- winserver ---
+ID :           -
+Nom :          winserver
+UUID :         5f912146-1b78-4d95-9cb5-d54a962125ae
+Type de SE :   hvm
+État :        fermé
+CPU :          2
+Mémoire Max : 4194304 KiB
+Mémoire utilisée : 4194304 KiB
+ Interface   Type      Source    Modèle   MAC
+-------------------------------------------------------------
+ -           network   default   e1000e   52:54:00:07:23:57
+
+
+===== 3. Etat des services =====
+kea-dhcp4-server       actif=inactive     demarrage=not-found
+named                  actif=inactive     demarrage=not-found
+bind9                  actif=inactive     demarrage=not-found
+ssh                    actif=inactive     demarrage=disabled
+smbd                   actif=active       demarrage=enabled
+nmbd                   actif=inactive     demarrage=enabled
+xrdp                   actif=inactive     demarrage=not-found
+vncserver@:1           actif=inactive     demarrage=not-found
+novnc                  actif=inactive     demarrage=not-found
+websockify             actif=inactive     demarrage=not-found
+
+----- Paquets installes -----
+bind9-dnsutils               1:9.20.24-1ubuntu0.5
+bind9-host                   1:9.20.24-1ubuntu0.5
+bind9-libs:amd64             1:9.20.24-1ubuntu0.5
+openssh-server               1:10.2p1-2ubuntu3.8
+samba                        2:4.23.6+dfsg-1ubuntu2.8
+samba-common                 2:4.23.6+dfsg-1ubuntu2.8
+samba-common-bin             2:4.23.6+dfsg-1ubuntu2.8
+samba-libs:amd64             2:4.23.6+dfsg-1ubuntu2.8
+tigervnc-common              1.15.0+dfsg-2build1
+tigervnc-standalone-server   1.15.0+dfsg-2build1
+tigervnc-tools               1.15.0+dfsg-2build1
+websockify                   0.13.0+dfsg1-2ubuntu1
+
+===== 4. Ports en ecoute =====
+Netid State  Recv-Q Send-Q                           Local Address:Port  Peer Address:PortProcess                             
+udp   UNCONN 0      0                                 192.168.1.74:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=10))
+udp   UNCONN 0      0                              239.255.255.250:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=8)) 
+udp   UNCONN 0      0                                192.168.122.1:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=16))
+udp   UNCONN 0      0                              239.255.255.250:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=14))
+udp   UNCONN 0      0                                100.76.192.22:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=13))
+udp   UNCONN 0      0                              239.255.255.250:3702       0.0.0.0:*    users:(("python3",pid=68994,fd=11))
+udp   UNCONN 0      0                                      0.0.0.0:5353       0.0.0.0:*    users:(("firefox",pid=6151,fd=413))
+udp   UNCONN 0      0                                      0.0.0.0:5353       0.0.0.0:*                                       
+udp   UNCONN 0      0                                 192.168.1.74:40123      0.0.0.0:*    users:(("firefox",pid=6151,fd=403))
+udp   UNCONN 0      0                                      0.0.0.0:40174      0.0.0.0:*    users:(("python3",pid=68994,fd=9)) 
+udp   UNCONN 0      0                                 192.168.1.74:48738      0.0.0.0:*    users:(("firefox",pid=6151,fd=400))
+udp   UNCONN 0      0                                192.168.122.1:53         0.0.0.0:*                                       
+udp   UNCONN 0      0                                   127.0.0.54:53         0.0.0.0:*                                       
+udp   UNCONN 0      0                                127.0.0.53%lo:53         0.0.0.0:*                                       
+udp   UNCONN 0      0                               0.0.0.0%virbr0:67         0.0.0.0:*                                       
+udp   UNCONN 0      0                                    127.0.0.1:323        0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:41641      0.0.0.0:*                                       
+udp   UNCONN 0      0                                      0.0.0.0:59057      0.0.0.0:*    users:(("python3",pid=68994,fd=15))
+udp   UNCONN 0      0                                      0.0.0.0:34620      0.0.0.0:*    users:(("python3",pid=68994,fd=12))
+udp   UNCONN 0      0          [fe80::f36f:6a95:785a:80c2]%wlp58s0:3702          [::]:*    users:(("python3",pid=68994,fd=19))
+udp   UNCONN 0      0                            [ff02::c]%wlp58s0:3702          [::]:*    users:(("python3",pid=68994,fd=17))
+udp   UNCONN 0      0       [fe80::5f1d:5473:4735:db84]%tailscale0:3702          [::]:*    users:(("python3",pid=68994,fd=22))
+udp   UNCONN 0      0                         [ff02::c]%tailscale0:3702          [::]:*    users:(("python3",pid=68994,fd=20))
+udp   UNCONN 0      0                                         [::]:5353          [::]:*                                       
+udp   UNCONN 0      0                                            *:46446            *:*    users:(("firefox",pid=6151,fd=175))
+udp   UNCONN 0      0      [2001:4278:19:d799:3492:6962:e3a2:8a9e]:40784         [::]:*    users:(("firefox",pid=6151,fd=407))
+udp   UNCONN 0      0                                        [::1]:323           [::]:*                                       
+udp   UNCONN 0      0      [2001:4278:19:d799:3492:6962:e3a2:8a9e]:49679         [::]:*    users:(("firefox",pid=6151,fd=136))
+udp   UNCONN 0      0          [fe80::f36f:6a95:785a:80c2]%wlp58s0:546           [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                         [::]:41641         [::]:*                                       
+udp   UNCONN 0      0                                            *:33607            *:*    users:(("firefox",pid=6151,fd=353))
+udp   UNCONN 0      0                                            *:41947            *:*    users:(("python3",pid=68994,fd=21))
+udp   UNCONN 0      0                                            *:58943            *:*    users:(("python3",pid=68994,fd=18))
+udp   UNCONN 0      0                                            *:59080            *:*    users:(("firefox",pid=6151,fd=580))
+tcp   LISTEN 0      511                                  127.0.0.1:38374      0.0.0.0:*    users:(("code",pid=12218,fd=39))   
+tcp   LISTEN 0      4096                  100.76.192.22%tailscale0:53161      0.0.0.0:*                                       
+tcp   LISTEN 0      4096                                127.0.0.54:53         0.0.0.0:*                                       
+tcp   LISTEN 0      512                                  127.0.0.1:39483      0.0.0.0:*    users:(("claude",pid=12578,fd=24)) 
+tcp   LISTEN 0      4096                                 127.0.0.1:9050       0.0.0.0:*                                       
+tcp   LISTEN 0      4096                                 127.0.0.1:631        0.0.0.0:*                                       
+tcp   LISTEN 0      512                                  127.0.0.1:33131      0.0.0.0:*    users:(("claude",pid=92888,fd=41)) 
+tcp   LISTEN 0      70                                   127.0.0.1:33060      0.0.0.0:*                                       
+tcp   LISTEN 0      50                                     0.0.0.0:445        0.0.0.0:*                                       
+tcp   LISTEN 0      4096                                   0.0.0.0:22         0.0.0.0:*                                       
+tcp   LISTEN 0      511                                  127.0.0.1:36493      0.0.0.0:*    users:(("code",pid=12198,fd=46))   
+tcp   LISTEN 0      32                               192.168.122.1:53         0.0.0.0:*                                       
+tcp   LISTEN 0      50                                     0.0.0.0:139        0.0.0.0:*                                       
+tcp   LISTEN 0      151                                  127.0.0.1:3306       0.0.0.0:*                                       
+tcp   LISTEN 0      4096                             127.0.0.53%lo:53         0.0.0.0:*                                       
+tcp   LISTEN 0      4096    [fd7a:115c:a1e0::352b:c017]%tailscale0:41626         [::]:*                                       
+tcp   LISTEN 0      4096                                     [::1]:631           [::]:*                                       
+tcp   LISTEN 0      50                                        [::]:445           [::]:*                                       
+tcp   LISTEN 0      4096                                      [::]:22            [::]:*                                       
+tcp   LISTEN 0      50                                        [::]:139           [::]:*                                       
+
+----- Ports attendus par le projet -----
+  22   SSH     | 53 DNS | 67 DHCP | 139/445 SMB
+  3389 RDP     | 5901 VNC | 6080 noVNC (port reel a relever ci-dessus)
+
+===== 5. Pare-feu =====
+ufw absent
+
+
+===== 6. Journaux pertinents (erreurs recentes) =====
+--- journalctl -u kea-dhcp4-server (erreurs, 2 jours) ---
+-- No entries --
+
+--- journalctl -u named (erreurs, 2 jours) ---
+-- No entries --
+
+--- journalctl -u ssh (erreurs, 2 jours) ---
+-- No entries --
+
+--- journalctl -u smbd (erreurs, 2 jours) ---
+-- No entries --
+
+--- Authentifications SSH recentes ---
+déc. 25 03:00:01 noob sshd-session[87862]: Accepted password for doa from 127.0.0.1 port 59062 ssh2
+
+===== 7. Samba existant =====
+[global]
+[printers]
+	path = /var/tmp
+[print$]
+	path = /var/lib/samba/printers
+[mon_partage]
+	path = /media/mon_partage
+	read only = No
+	valid users = @sambashare
+
+===== 8. Lien Tailscale (joint le poste Windows du binome) =====
+100.76.192.22  noob         sidemmali2024@  linux    -  
+100.70.54.121  pape-moussa  sidemmali2024@  windows  -  
+
+############ FIN ############

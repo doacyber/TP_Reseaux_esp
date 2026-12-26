@@ -1,0 +1,91 @@
+### Mission 4 - Tests d'acces distant par FQDN - 2026-12-26T00:54:57+00:00
+
+===== 1. Services et ports REELLEMENT configures =====
+ssh                inactive
+absent
+xrdp               inactive
+absent
+vncserver@:1       inactive
+absent
+websockify         inactive
+absent
+novnc              inactive
+absent
+
+--- Ports en ecoute (relever le port noVNC reel, ne pas supposer 6080) ---
+LISTEN 0      100                                   0.0.0.0:6080       0.0.0.0:*    users:(("websockify",pid=110854,fd=4))   
+LISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*    users:(("systemd",pid=1,fd=218))         
+LISTEN 0      4096                                     [::]:22            [::]:*    users:(("systemd",pid=1,fd=219))         
+
+--- Port SSH declare ---
+port 22
+permitrootlogin prohibit-password
+pubkeyauthentication yes
+passwordauthentication yes
+
+===== 2. Les FQDN resolvent-ils ? =====
+srv-glsi.glsi.local          -> 192.168.50.10
+dns.glsi.local               -> 192.168.50.10
+dhcp.glsi.local              -> 192.168.50.10
+fichiers.glsi.local          -> 192.168.50.10
+projets.glsi.local           -> 192.168.50.10
+comptabilite.glsi.local      -> 192.168.50.10
+administratif.glsi.local     -> 192.168.50.10
+pc-direction.glsi.local      -> 100.70.54.121
+
+===== 3. Tests TCP par FQDN =====
+SERVICE    FQDN                         PORT   RESULTAT
+SSH        srv-glsi.glsi.local          22     OUVERT
+DNS        srv-glsi.glsi.local          53     OUVERT
+SMB        fichiers.glsi.local          445    OUVERT
+SMB        projets.glsi.local           445    OUVERT
+SMB        comptabilite.glsi.local      445    OUVERT
+SMB        administratif.glsi.local     445    OUVERT
+VNC        srv-glsi.glsi.local          5901   FERME/INJOIGNABLE
+noVNC      srv-glsi.glsi.local          6080   OUVERT
+RDP        pc-direction.glsi.local      3389   OUVERT
+
+===== 4. SSH par FQDN avec le compte admin_glsi =====
+Commande attendue dans la demonstration :
+   ssh admin_glsi@srv-glsi.glsi.local
+
+--- Empreinte de la cle hote (a comparer a celle affichee au client) ---
+3072 SHA256:Y4RKfczLJEZ8R8RtY+G/RPE0TgiiaU5XAUe+A2Cip6A srv-glsi.glsi.local (RSA)
+256 SHA256:eek5BqzW1NxoxJfgKNwGpVwVcQJUGRdfqqfYxZvt8vQ srv-glsi.glsi.local (ECDSA)
+256 SHA256:CWUzX5ERTJPWuJ16Q3a0/j7FebC7uW6qq8ymOQ4dj7A srv-glsi.glsi.local (ED25519)
+
+--- Droits du compte admin_glsi ---
+uid=1017(admin_glsi) gid=1017(admin_glsi) groups=1017(admin_glsi),27(sudo)
+User admin_glsi may run the following commands on noob:
+    (ALL : ALL) ALL
+
+--- Journal d'authentification SSH ---
+déc. 25 03:00:01 noob sshd-session[87862]: Accepted password for doa from 127.0.0.1 port 59062 ssh2
+
+===== 5. VNC / noVNC =====
+--- Sessions VNC actives ---
+
+TigerVNC server sessions:
+
+X DISPLAY #	RFB PORT #	RFB UNIX PATH	PROCESS ID #	SERVER
+
+--- Processus websockify (proxy noVNC) ---
+doa       110854  1.5  0.2  73364 41296 ?        Ss   00:54   0:00 /usr/bin/python3 /usr/bin/websockify --web=/usr/share/novnc/ 6080 localhost:5901
+doa       110946  0.6  0.1  36588 23224 ?        S    00:54   0:00 /usr/bin/python3 -c import sys; from multiprocessing.forkserver import main; main(6, 8, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/usr/bin', '/usr/lib/python314.zip', '/usr/lib/python3.14', '/usr/lib/python3.14/lib-dynload', '/home/doa/.local/lib/python3.14/site-packages', '/usr/local/lib/python3.14/dist-packages', '/usr/lib/python3/dist-packages', '/usr/lib/python3.14/dist-packages'], 'main_path': '/usr/bin/websockify', 'authkey_r': 10}) /usr/bin/websockify --web=/usr/share/novnc/ 6080 localhost:5901
+
+URL a utiliser dans la demonstration (port REEL releve en section 1) :
+   http://srv-glsi.glsi.local:<port>/vnc.html
+
+===== 6. Observations de securite a reprendre dans le rapport =====
+  - SSH : PermitRootLogin a desactiver, authentification par cle a privilegier,
+    AllowGroups pour restreindre la connexion aux seuls comptes d'administration.
+  - RDP : NLA active (UserAuthentication=1), sinon une session s'ouvre avant
+    que l'identite du client soit prouvee.
+  - VNC : le protocole VNC natif ne chiffre que le mot de passe, pas l'ecran.
+    A ne jamais exposer : soit tunnel SSH (-L 5901:localhost:5901), soit
+    noVNC derriere HTTPS. Mot de passe VNC limite a 8 caracteres utiles.
+  - noVNC : en HTTP simple, tout transite en clair. Dans le labo, le transport
+    est protege par le chiffrement Tailscale (WireGuard) ; en production il
+    faudrait un reverse proxy TLS.
+  - Tous les services n'ecoutent que sur lo, virbr-glsi et tailscale0 :
+    l'uplink Wi-Fi est exclu (bind interfaces only, listen-on).

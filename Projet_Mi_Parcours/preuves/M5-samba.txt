@@ -1,0 +1,127 @@
+### Mission 5.3 - Preuves Samba - 2026-12-26T00:47:15+00:00
+
+--- testparm -s (configuration effective) ---
+Load smb config files from /etc/samba/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	bind interfaces only = Yes
+	client min protocol = SMB2
+	disable spoolss = Yes
+	interfaces = lo virbr-glsi tailscale0
+	load printers = No
+	log file = /var/log/samba/log.%m
+	logging = file
+	max log size = 1000
+	netbios name = SRV-GLSI
+	printcap name = /dev/null
+	security = USER
+	server min protocol = SMB2
+	server signing = required
+	server string = srv-glsi - serveur de fichiers SMARTTECH
+	workgroup = GLSI
+	idmap config * : backend = tdb
+	hosts allow = 127.0.0.1 192.168.50.0/24 100.64.0.0/10
+	hosts deny = 0.0.0.0/0
+	printing = bsd
+
+
+[Direction]
+	comment = Documents de la direction generale
+	create mask = 0660
+	directory mask = 02770
+	force group = Direction
+	inherit acls = Yes
+	inherit permissions = Yes
+	path = /srv/partages/Direction
+	read only = No
+	valid users = @Direction
+	write list = @Direction
+
+
+[Projets]
+	comment = Projets et outils de developpement
+	create mask = 0660
+	directory mask = 02770
+	force group = Developpeurs
+	inherit acls = Yes
+	inherit permissions = Yes
+	path = /srv/partages/Projets
+	valid users = @Developpeurs @Direction
+	write list = @Developpeurs
+
+
+[Comptabilite]
+	browseable = No
+	comment = Documents comptables - acces restreint
+	create mask = 0660
+	directory mask = 02770
+	force group = Comptabilite
+	inherit acls = Yes
+	inherit permissions = Yes
+	path = /srv/partages/Comptabilite
+	read only = No
+	valid users = @Comptabilite
+	write list = @Comptabilite
+
+
+[Administratif]
+	comment = Documents administratifs
+	create mask = 0660
+	directory mask = 02770
+	force group = Administration
+	inherit acls = Yes
+	inherit permissions = Yes
+	path = /srv/partages/Administratif
+	valid users = @Administration @Direction
+	write list = @Administration
+
+
+[Commun]
+	comment = Espace commun a tous les collaborateurs
+	create mask = 0660
+	directory mask = 02770
+	force group = Collaborateurs
+	inherit acls = Yes
+	inherit permissions = Yes
+	path = /srv/partages/Commun
+	read only = No
+	valid users = @Collaborateurs
+	write list = @Collaborateurs
+
+--- Partages visibles pour dev01 ---
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	Direction       Disk      Documents de la direction generale
+	Projets         Disk      Projets et outils de developpement
+	Administratif   Disk      Documents administratifs
+	Commun          Disk      Espace commun a tous les collaborateurs
+	IPC$            IPC       IPC Service (srv-glsi - serveur de fichiers SMARTTECH)
+SMB1 disabled -- no workgroup available
+
+--- Ports SMB en ecoute ---
+LISTEN 0      50                               192.168.50.1:445        0.0.0.0:*    users:(("smbd",pid=108304,fd=30))        
+LISTEN 0      50                               192.168.50.1:139        0.0.0.0:*    users:(("smbd",pid=108304,fd=31))        
+LISTEN 0      50                              192.168.50.10:139        0.0.0.0:*    users:(("smbd",pid=108304,fd=29))        
+LISTEN 0      50                              192.168.50.10:445        0.0.0.0:*    users:(("smbd",pid=108304,fd=28))        
+LISTEN 0      50                                  127.0.0.1:445        0.0.0.0:*    users:(("smbd",pid=108304,fd=32))        
+LISTEN 0      50                                  127.0.0.1:139        0.0.0.0:*    users:(("smbd",pid=108304,fd=33))        
+LISTEN 0      50                                      [::1]:445           [::]:*    users:(("smbd",pid=108304,fd=34))        
+LISTEN 0      50                                      [::1]:139           [::]:*    users:(("smbd",pid=108304,fd=35))        
+
+--- Connexions actives ---
+No locked files
+
+Samba version 4.23.6-Ubuntu-4.23.6+dfsg-1ubuntu2.8
+PID     Username     Group        Machine                                   Protocol Version  Encryption           Signing              
+----------------------------------------------------------------------------------------------------------------------------------------
+
+Service      pid     Machine       Connected at                     Encryption   Signing     
+---------------------------------------------------------------------------------------------
+
+
