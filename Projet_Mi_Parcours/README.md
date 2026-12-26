@@ -426,7 +426,7 @@ nslookup fichiers.glsi.local                     # échoue : NRPT contourné
 | SMB | administratif.glsi.local | 445 | **OUVERT** |
 | noVNC | srv-glsi.glsi.local | 6080 | **OUVERT** |
 | RDP | pc-direction.glsi.local | 3389 | **OUVERT** |
-| VNC | srv-glsi.glsi.local | 5902 | voir 6.3 |
+| VNC | srv-glsi.glsi.local | 5902 | **OUVERT** |
 
 La colonne de résolution de `Test-NetConnection` prouve que le test est bien passé **par le
 nom** et non par l'adresse.
@@ -465,8 +465,34 @@ Le port **6080** de l'énoncé n'est qu'un exemple : nous avons relevé les port
 configurés avec `ss -tlnp`. websockify écoute bien sur 6080 et relaie vers la session VNC.
 
 L'affichage `:1` s'est révélé **indisponible** : sous GNOME/Wayland, Xwayland le réserve par
-une socket abstraite `@/tmp/.X11-unix/X1`, invisible dans `/tmp/.X11-unix`. Nous avons donc
-retenu l'affichage `:2`, port RFB **5902** (incident 5, section 10).
+une socket abstraite `@/tmp/.X11-unix/X1`, invisible dans `/tmp/.X11-unix`. L'affichage à
+retenir est donc `:2`, port RFB **5902** (incident 5, section 10).
+
+Ports relevés sur le serveur, et non supposés :
+
+```
+LISTEN 0 5    0.0.0.0:5902   users:(("Xtigervnc",pid=120682))
+LISTEN 0 100  0.0.0.0:6080   users:(("websockify",pid=110854))
+```
+
+La session TigerVNC écoute sur **5902** et websockify relaie `6080 -> localhost:5902`.
+Vérification de bout en bout **par le FQDN** :
+
+```
+$ getent hosts srv-glsi.glsi.local
+192.168.50.10   srv-glsi.glsi.local
+
+$ curl -o /dev/null -w '%{http_code} depuis %{remote_ip}:%{remote_port}\n' \
+       http://srv-glsi.glsi.local:6080/vnc.html
+200 depuis 192.168.50.10:6080
+
+$ exec 3<>/dev/tcp/srv-glsi.glsi.local/5902 ; head -c 12 <&3
+RFB 003.008
+```
+
+La bannière `RFB 003.008` confirme que c'est bien un serveur VNC qui répond derrière le nom,
+et le code 200 que la page `vnc.html` est servie. L'authentification est exigée
+(`-SecurityTypes VncAuth`, fichier `~/.vnc/passwd` en mode `600`).
 
 ```
 http://srv-glsi.glsi.local:6080/vnc.html
@@ -914,8 +940,8 @@ vncserver :2 -geometry 1280x800 -depth 24 -localhost no -SecurityTypes VncAuth
 
 Le port RFB devient **5902**, et websockify doit être reconfiguré vers `localhost:5902`.
 
-**Validation.** `ss -tln | grep 5902` puis accès par
-`http://srv-glsi.glsi.local:6080/vnc.html`.
+**Validation.** `ss -tln | grep 5902` renvoie bien `Xtigervnc` en écoute, et
+`http://srv-glsi.glsi.local:6080/vnc.html` répond `200`. Correction appliquée et vérifiée.
 
 ![Figure 29 : Sockets abstraites Xwayland occupant l'affichage :1](captures/29-incident-xwayland-display.png)
 
@@ -968,7 +994,7 @@ Droits ≠ 600. Espace dans la liste d'options.
 | 2 | Nom non résolu | DNS public, serial non incrémenté, NRPT | les 8 FQDN résolvent |
 | 3 | SSH refusé | `ssh.socket` et non `ssh.service` | `ssh admin_glsi@srv-glsi.glsi.local` |
 | 4 | RDP échoue | A manquant ou RDP désactivé | RDP sur `pc-direction.glsi.local` |
-| 5 | VNC ne démarre pas | **Xwayland réserve `:1`** | port 5902 en écoute |
+| 5 | VNC ne démarre pas | **Xwayland réserve `:1`** | port 5902 en écoute, page `vnc.html` en 200 |
 | 6 | Accès refusé au partage | compte Samba absent, permissions | lecture + écriture par FQDN |
 | 7 | CIFS `Permission denied` | `vers=` incompatible | `findmnt -t cifs` |
 | 8 | Persistant échoue au boot | `_netdev` absent | `findmnt` après redémarrage |
@@ -1011,8 +1037,10 @@ changement d'adresse. Avec lui, l'adresse devient un détail d'implémentation.
    devrait pas router : une faille sur Samba donnerait accès au routage.
 3. **Un seul serveur DNS.** Son arrêt rend tous les services inaccessibles par leur nom,
    c'est-à-dire inaccessibles tout court dans la logique de l'énoncé.
-4. **noVNC en HTTP.** Le transport n'est protégé que par le chiffrement WireGuard de
-   Tailscale, protection externe au service.
+4. **noVNC en HTTP.** Le service fonctionne, mais `vnc.html` est servi en clair : le
+   transport n'est protégé que par le chiffrement WireGuard de Tailscale, protection
+   **externe au service**. De plus, le protocole VNC ne chiffre que l'authentification, pas
+   le contenu de l'écran, et son mot de passe est limité à **8 caractères utiles**.
 5. **Authentification par mot de passe uniquement**, sans clé ni second facteur.
 6. **Trois bases de comptes** : `/etc/passwd`, `tdbsam`, et les comptes locaux Windows.
    Cette duplication est la première source de divergence dans la durée.
