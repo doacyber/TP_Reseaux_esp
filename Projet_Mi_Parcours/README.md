@@ -244,10 +244,17 @@ long pour ne pas saturer le serveur.
     ],
     "reservations": [
         { "hw-address": "52:54:00:00:00:21",
-          "ip-address": "192.168.50.21", "hostname": "pc-direction" }
+          "ip-address": "192.168.50.21", "hostname": "pc-direction" },
+        { "hw-address": "52:54:00:00:00:22",
+          "ip-address": "192.168.50.22", "hostname": "pc-dev01" }
     ]
 }]
 ```
+
+Les deux réservations fixent l'adresse des postes nommés dans la zone DNS : `pc-dev01` reçoit
+192.168.50.22, l'adresse de son enregistrement A. Celle de `pc-direction` (192.168.50.21) est
+prévue pour le jour où le poste sera branché sur le réseau local ; aujourd'hui il est joint
+par Tailscale, et son enregistrement A pointe donc vers 100.70.54.121 (section 11).
 
 ![Figure 4 : Configuration Kea commentée](captures/03-kea-config-commentee.png)
 
