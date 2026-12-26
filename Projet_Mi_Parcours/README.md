@@ -9,7 +9,7 @@
 
 ---
 
-> **Note sur les captures d'écran.** Les 48 figures de ce rapport sont dans `captures/`.
+> **Note sur les captures d'écran.** Les 56 figures de ce rapport sont dans `captures/`.
 > Chacune montre une commande réellement exécutée et sa sortie réelle : dans le terminal de
 > `srv-glsi`, sur l'écran de la machine virtuelle cliente Linux (`virsh screenshot`), ou sur
 > le poste Windows `pc-direction` du binôme, relié au laboratoire par Tailscale (section 2.7).
@@ -936,8 +936,10 @@ jamais en devinant.
 
 ## 10. Mission 8 : diagnostic et résolution d'incidents
 
-Les incidents 1, 5, 9, 10, 11 et 12 sont **réellement survenus** pendant notre déploiement ; les autres ont
-été provoqués volontairement pour en documenter la correction.
+Les incidents 1, 5, 9, 10, 11 et 12 sont **réellement survenus** pendant notre déploiement.
+Les incidents 2, 3, 4, 6, 7 et 8 ont été **reproduits** pour l'exercice, côté client (VM Kali),
+sans modifier la configuration du serveur : chacun est capturé avec son symptôme, son
+diagnostic et sa validation.
 
 ### Incident 1 — Kea refuse de lire sa configuration *(réellement rencontré)*
 
@@ -1011,6 +1013,19 @@ Get-DnsClientNrptPolicy                     # côté Windows
 
 **Validation.** Les huit FQDN résolvent depuis un client Linux et un client Windows.
 
+**Reproduction réelle (client Kali).** Nous avons remplacé le DNS distribué par une adresse
+où aucun serveur ne répond (`192.168.50.99`). Le ping par adresse passe, le ping par nom
+échoue : la panne est bien dans la résolution, pas dans le réseau.
+
+![Figure 49 : Incident DNS reproduit — le ping par IP répond, le ping par nom échoue](captures/49-incident-dns-symptome.png)
+
+`dig @192.168.50.10` répond correctement : le serveur et la zone sont sains, c'est le client
+qui interroge le mauvais serveur. La correction consiste à redemander la configuration au
+DHCP (`dhcpcd -n eth3`), qui réécrit `/etc/resolv.conf` avec `nameserver 192.168.50.10` et
+`domain glsi.local`. Le ping par nom repasse.
+
+![Figure 50 : Diagnostic (dig direct sur le serveur), correction par DHCP et validation](captures/50-incident-dns-correction.png)
+
 ### Incident 3 — SSH refuse la connexion
 
 **Lecture du message avant toute commande** — les trois erreurs ont trois causes
@@ -1034,6 +1049,20 @@ différentes :
 (`passwd -u`). Un compte en `nologin` est normal pour nos comptes Samba : utiliser
 `admin_glsi`.
 
+**Reproduction réelle (client Kali).** Deux causes reproduites. Une faute de frappe dans le
+nom (`glsi.lcoal`) donne `Could not resolve hostname` : c'est un problème de DNS, pas de SSH.
+Avec le bon nom, `nc -zv` confirme que le port 22 est ouvert ; un mauvais mot de passe donne
+alors `Permission denied (publickey,password)` : le service fonctionne, c'est
+l'authentification qui échoue.
+
+![Figure 51 : Incident SSH reproduit — nom mal saisi, puis mauvais mot de passe](captures/51-incident-ssh-symptome.png)
+
+Le journal du serveur enregistre chaque échec, avec le compte visé et l'adresse du client
+(`192.168.50.100`, la VM Kali). **Validation** : avec le bon mot de passe, la connexion par
+FQDN aboutit (figure 14) et le journal l'enregistre comme `Accepted password` (figure 44).
+
+![Figure 56 : Journal SSH de srv-glsi — les tentatives échouées depuis le client Kali](captures/56-incident-ssh-journal.png)
+
 ### Incident 4 — RDP échoue
 
 **Vérifications.** Côté Linux : `dig +short pc-direction.glsi.local`,
@@ -1045,6 +1074,16 @@ différentes :
 est joint par Tailscale ; Bureau à distance désactivé ; pare-feu ; utilisateur hors du
 groupe autorisé ; échec de négociation NLA — à corriger par `/sec:nla`, **jamais** en
 désactivant NLA.
+
+**Reproduction réelle (client Kali vers pc-direction).** La méthode d'élimination se fait
+couche par couche : le nom résout (`getent hosts`), le port 3389 répond (`nc -zv`), donc DNS,
+réseau et pare-feu sont bons. Le test `xfreerdp3 +auth-only`, qui vérifie seulement
+l'authentification sans ouvrir de session, renvoie `ERRCONNECT_LOGON_FAILURE` avec un mauvais
+mot de passe : la cause est l'identifiant. **Validation** : avec le mot de passe réinitialisé
+(`net user tpuser *`) et `tpuser` membre des Utilisateurs du Bureau à distance (figure 48), la
+session s'ouvre par le FQDN (figure 16).
+
+![Figure 54 : Incident RDP reproduit — DNS et port valides, échec d'authentification](captures/54-incident-rdp.png)
 
 ### Incident 5 — VNC refuse de démarrer *(réellement rencontré)*
 
@@ -1097,6 +1136,15 @@ sudo tail -40 /var/log/samba/log.<client>
 groupe — **penser à la reconnexion** ; permissions Linux trop strictes ; **bit setgid
 manquant**, qui fait changer les fichiers de groupe ; `write list` oublié.
 
+**Reproduction réelle.** `dev01` tente d'accéder à Comptabilite : refus côté Linux
+(figure 31) et côté Windows avec l'erreur 5 (figure 38) ; le journal Samba l'enregistre
+(figure 25). Le diagnostic, à faire dans l'ordre, montre la cause : le partage n'admet que
+`@Comptabilite` et `dev01` n'appartient qu'à `Developpeurs` et `Collaborateurs`. Ici le refus
+est **voulu** (matrice d'accès) : la « correction » serait d'ajouter le compte au groupe
+(`usermod -aG Comptabilite`), ce que la politique interdit.
+
+![Figure 55 : Diagnostic du refus — valid users = @Comptabilite, dev01 hors du groupe](captures/55-incident-samba-diagnostic.png)
+
 ### Incident 7 — Le montage CIFS retourne `Permission denied`
 
 **Vérifications.** `dmesg | tail | grep -i cifs` nomme souvent la cause.
@@ -1105,6 +1153,14 @@ Essayer `vers=3.0`, `3.1.1`, `2.1` — **jamais `1.0`**. Vérifier `cifs-utils`,
 d'identifiants : pas d'espace autour du `=`, mode `600`.
 
 **Côté Windows**, `Erreur système 1219` : purger avec `net use * /delete /y` (section 7.8).
+
+**Reproduction réelle (client Kali).** Mauvais mot de passe : `mount error(13): Permission
+denied`. Dialecte forcé à `vers=1.0` : `mount error(95): Operation not supported`, car Samba
+refuse SMB1. `dmesg` distingue les deux (`-13` à la création de session, `-95` à la
+négociation). **Validation** : avec le fichier d'identifiants et `vers=3.0`, le montage par
+FQDN réussit (figure 22).
+
+![Figure 52 : Incident CIFS reproduit — erreur 13 (identifiants) et 95 (SMB1 refusé)](captures/52-incident-cifs-permission-denied.png)
 
 ### Incident 8 — Le montage persistant échoue au démarrage
 
@@ -1120,6 +1176,15 @@ serveur éteint — la machine reste bloquée. Chemin du fichier d'identifiants 
 Droits ≠ 600. Espace dans la liste d'options.
 
 **Validation.** `sudo reboot`, puis `findmnt -t cifs` sans aucune commande manuelle.
+
+**Reproduction réelle (client Kali).** Une ligne fstab pointant vers un fichier
+d'identifiants absent : `mount -a` renvoie `error 2 ... opening credential file`. Grâce à
+`nofail`, l'erreur n'empêche pas le reste des montages ni le démarrage. Correction : restaurer
+la sauvegarde `/etc/fstab.bak` faite avant la modification, puis `systemctl daemon-reload`.
+**Validation** : sur `srv-glsi`, `umount` puis `mount -a` remonte le partage depuis fstab
+(figure 23).
+
+![Figure 53 : Incident fstab reproduit — fichier d'identifiants absent, puis restauration](captures/53-incident-fstab.png)
 
 ### Incident 9 — Kea tourne mais ne distribue aucun bail *(réellement rencontré)*
 
@@ -1270,6 +1335,7 @@ connexions Samba sont instantanées.
 | `nslookup` pour tester le DNS | `Resolve-DnsName` + `nslookup <nom> <serveur>` | `nslookup` contourne le NRPT du split DNS (section 5.6) |
 | Port noVNC 6080 | 6080 pour le proxy, **5902** pour le RFB | `:1` est réservé par Xwayland (incident 5) |
 | Groupe de 3 à 4 étudiants | binôme de 2 | section 9 de l'énoncé prévoit les deux |
+| Service Commercial (3 personnes) | pas de groupe ni de compte dédié | ses besoins (partage commun) sont couverts par le groupe Collaborateurs et le partage Commun |
 
 ## 12. Conclusion, limites et recommandations
 

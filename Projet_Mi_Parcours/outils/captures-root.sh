@@ -30,6 +30,7 @@ C $D/30-acces-autorise-dev01.png "smbclient //projets.glsi.local/Projets -A /roo
 C $D/31-acces-refuse-dev01.png 'smbclient //comptabilite.glsi.local/Comptabilite -A /root/.smbcredentials-dev01 -c ls ; smbclient //comptabilite.glsi.local/Comptabilite -A /root/.smb-compta01 -c ls' 14
 C $D/32-smbstatus.png 'smbstatus'
 C $D/44-journal-ssh.png "journalctl --since today --no-pager | grep -i 'accepted password for admin_glsi' | tail -3 ; grep admin_glsi /etc/group"
+C $D/56-incident-ssh-journal.png "journalctl -u ssh --since '-3h' --no-pager | grep -E 'Failed password|Accepted password' | tail -5"
 C $D/43-baux-kea.png "cut -d, -f1,2,4,5,9 /var/lib/kea/kea-leases4.csv | column -s, -t | tail -8"
 
 rm -f /root/.smb-compta01
