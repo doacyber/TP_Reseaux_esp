@@ -17,7 +17,7 @@ Ce dépôt regroupe nos comptes rendus de TP sur l'accès et la prise de contrô
 | [TP VNC](TP_VNC/README.md) | Configuration et utilisation de VNC et noVNC | 25/11/2026 | TigerVNC et XFCE, tunnel SSH, noVNC et websockify, services systemd |
 | [TP DHCP](TP_DHCP/README.md) | Serveur DHCP avec ISC Kea | 08/12/2026 | Pool et réservation par MAC, cycle DORA sous Wireshark, backend MySQL, API REST `lease4-get-all` |
 | [TP DNS](TP_DNS/README.md) | Service DNS avec BIND9 | 11/12/2026 | Cache récursif, zones directe et inverse, intégration Kea, secondaire avec NOTIFY, TSIG, nftables et journaux |
-| [Projet de mi-parcours](Projet_Mi_Parcours/README.md) | Services réseaux de SMARTTECH INFORMATIQUE | 26/12/2026 | Domaine `glsi.local`, Kea, BIND9, SSH/RDP/VNC/noVNC par FQDN, Samba et CIFS, matrice d'accès, 8 fiches d'incidents |
+| [Projet de mi-parcours](Projet_Mi_Parcours/README.md) | Services réseaux de SMARTTECH INFORMATIQUE | 26/12/2026 | Domaine `glsi.local`, Kea, BIND9, SSH/RDP/VNC/noVNC par FQDN, Samba et CIFS, poste Windows via Tailscale, matrice d'accès, 12 fiches d'incidents |
 
 ---
 
@@ -43,5 +43,8 @@ TP_RESEAUX/
 │   └── captures/
 └── Projet_Mi_Parcours/
     ├── README.md
-    └── captures/
+    ├── captures/
+    ├── configurations/
+    ├── preuves/
+    └── outils/
 ```
