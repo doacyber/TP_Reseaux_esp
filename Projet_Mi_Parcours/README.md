@@ -174,7 +174,7 @@ d'administration :
 Côté serveur, BIND (ACL `reseau-labo`) et Samba (`hosts allow`) acceptent la plage
 Tailscale `100.64.0.0/10`, et rien d'autre en dehors du réseau du labo.
 
-![Figure 2 bis : Split DNS Tailscale — glsi.local résolu par le BIND de srv-glsi](captures/02b-tailscale-split-dns.png)
+![Figure 3 : Split DNS Tailscale — glsi.local résolu par le BIND de srv-glsi](captures/02b-tailscale-split-dns.png)
 
 Vérification depuis `srv-glsi`, une fois la route approuvée : `tailscale status` montre la
 route `192.168.50.0/24` active et le poste `Pape_Moussa` en ligne, `tailscale ping` répond
@@ -249,7 +249,7 @@ long pour ne pas saturer le serveur.
 }]
 ```
 
-![Figure 3 : Configuration Kea commentée](captures/03-kea-config-commentee.png)
+![Figure 4 : Configuration Kea commentée](captures/03-kea-config-commentee.png)
 
 ### 4.2 Validation de la syntaxe et démarrage
 
@@ -279,9 +279,9 @@ INFO DHCPSRV_CFGMGR_ADD_IFACE listening on interface virbr-glsi
 > journalctl -u kea-dhcp4-server | grep -E 'ADD_IFACE|NO_SOCKETS_OPEN'
 > ```
 
-![Figure 4 : Validation de la syntaxe et état du service](captures/04-kea-syntaxe-et-service.png)
+![Figure 5 : Validation de la syntaxe et état du service](captures/04-kea-syntaxe-et-service.png)
 
-![Figure 5 : Interface d'écoute et adresse du serveur](captures/05-kea-ecoute-interface.png)
+![Figure 6 : Interface d'écoute et adresse du serveur](captures/05-kea-ecoute-interface.png)
 
 ### 4.3 Tableau des paramètres distribués
 
@@ -295,18 +295,18 @@ INFO DHCPSRV_CFGMGR_ADD_IFACE listening on interface virbr-glsi
 | Domaine de recherche | `domain-search` (119) | glsi.local |
 | Durée du bail | — | 14400 s (4 h) |
 
-![Figure 6 : Bail obtenu par le client — cycle DISCOVER / OFFER / REQUEST / ACK](captures/06-bail-client.png)
+![Figure 7 : Bail obtenu par le client — cycle DISCOVER / OFFER / REQUEST / ACK](captures/06-bail-client.png)
 
 **Renouvellement du bail.** `dhcpcd -n` force le client à redemander son bail avant
 l'échéance. Kea lui renvoie **la même adresse** (192.168.50.100) : le bail est prolongé, pas
 réattribué. Sans intervention, le client le fait seul à T1 = 7200 s (50 % de la durée).
 
-![Figure 42 : Renouvellement du bail — le client conserve 192.168.50.100](captures/42-renouvellement-bail.png)
+![Figure 8 : Renouvellement du bail — le client conserve 192.168.50.100](captures/42-renouvellement-bail.png)
 
 Côté serveur, le bail figure dans la base de Kea (`/var/lib/kea/kea-leases4.csv`), avec
 l'adresse MAC du client, la durée de 14 400 s et le nom d'hôte transmis :
 
-![Figure 43 : Baux attribués, vus dans la base de Kea](captures/43-baux-kea.png)
+![Figure 9 : Baux attribués, vus dans la base de Kea](captures/43-baux-kea.png)
 
 ### 4.4 Réponses aux trois questions
 
@@ -372,7 +372,7 @@ du serveur. Des CNAME seraient équivalents à l'usage, mais nous restons sur de
 coller à la consigne. Ces noms sont des alias de machine : **ils ne créent aucun partage
 Samba**, lequel doit être déclaré séparément dans `smb.conf`.
 
-![Figure 7 : Fichier de zone directe](captures/07-zone-directe.png)
+![Figure 10 : Fichier de zone directe](captures/07-zone-directe.png)
 
 ### 5.2 Zone inverse et explication
 
@@ -394,7 +394,7 @@ les services qui journalisent un nom plutôt qu'une adresse — `sshd`, `smbd`, 
 supervision — et sert de contrôle de cohérence de la zone directe. Nous ne déclarons
 **qu'un seul PTR par adresse** : on nomme la machine, pas ses alias de service.
 
-![Figure 8 : Fichier de zone inverse](captures/08-zone-inverse.png)
+![Figure 11 : Fichier de zone inverse](captures/08-zone-inverse.png)
 
 ### 5.3 Contrôle de syntaxe et rechargement
 
@@ -405,7 +405,7 @@ sudo named-checkzone 50.168.192.in-addr.arpa /etc/bind/zones/db.192.168.50
 sudo rndc reload
 ```
 
-![Figure 9 : named-checkconf et named-checkzone](captures/09-checkzone.png)
+![Figure 12 : named-checkconf et named-checkzone](captures/09-checkzone.png)
 
 ### 5.4 Restriction du service
 
@@ -437,11 +437,11 @@ pc-direction.glsi.local      100.70.54.121
 
 Résolution inverse : `dig @192.168.50.10 -x 192.168.50.10` renvoie `srv-glsi.glsi.local.`
 
-![Figure 10 : Résolution des huit FQDN](captures/10-resolution-8-fqdn.png)
+![Figure 13 : Résolution des huit FQDN](captures/10-resolution-8-fqdn.png)
 
-![Figure 11 : Résolution inverse](captures/11-resolution-inverse.png)
+![Figure 14 : Résolution inverse](captures/11-resolution-inverse.png)
 
-![Figure 12 : Résolution des FQDN depuis le client Kali, avec le resolv.conf distribué par DHCP](captures/12-client-resolution-dns.png)
+![Figure 15 : Résolution des FQDN depuis le client Kali, avec le resolv.conf distribué par DHCP](captures/12-client-resolution-dns.png)
 
 ### 5.6 Le piège de `nslookup` sous Windows
 
@@ -479,7 +479,7 @@ nslookup fichiers.glsi.local                     # échoue : NRPT contourné
 La colonne de résolution de `Test-NetConnection` prouve que le test est bien passé **par le
 nom** et non par l'adresse.
 
-![Figure 13 : Ports des services en écoute](captures/13-ports-services.png)
+![Figure 16 : Ports des services en écoute](captures/13-ports-services.png)
 
 ### 6.2 SSH
 
@@ -496,9 +496,9 @@ hôte (`SHA256:CWUzX5…`) est celle déjà vérifiée au TP SSH : c'est bien le
 Une fois connecté, `groups` confirme que le compte appartient à `sudo`, conformément à son
 rôle d'administration.
 
-![Figure 14 : Connexion SSH par FQDN depuis le client Linux, compte admin_glsi](captures/14-ssh-par-fqdn.png)
+![Figure 17 : Connexion SSH par FQDN depuis le client Linux, compte admin_glsi](captures/14-ssh-par-fqdn.png)
 
-![Figure 44 : Journal d'authentification de srv-glsi — connexion acceptée pour admin_glsi](captures/44-journal-ssh.png)
+![Figure 18 : Journal d'authentification de srv-glsi — connexion acceptée pour admin_glsi](captures/44-journal-ssh.png)
 
 ### 6.3 RDP
 
@@ -506,20 +506,24 @@ Le poste Windows autorise le Bureau à distance avec **NLA** (`UserAuthenticatio
 pare-feu est ouvert, et le poste est enregistré sous `pc-direction.glsi.local`. La connexion
 se fait par le FQDN :
 
+```bash
+xfreerdp3 /v:pc-direction.glsi.local /u:tpuser /dynamic-resolution
+```
+
 Le compte `tpuser` est membre du groupe local « Utilisateurs du Bureau à distance » :
 
-![Figure 48 : Droits RDP — tpuser membre des Utilisateurs du Bureau à distance](captures/48-windows-droits-rdp.png)
+![Figure 19 : Droits RDP — tpuser membre des Utilisateurs du Bureau à distance](captures/48-windows-droits-rdp.png)
 
 Connexion depuis `srv-glsi` avec **Remmina**, en saisissant le **FQDN** du poste. Le
 certificat présenté par le serveur RDP porte `CN = Pape_Moussa`, le nom réel du poste :
 c'est bien la machine attendue derrière `pc-direction.glsi.local`.
 
-![Figure 15 : Remmina vers pc-direction.glsi.local — authentification de tpuser](captures/15-rdp-remmina-fqdn.png)
+![Figure 20 : Remmina vers pc-direction.glsi.local — authentification de tpuser](captures/15-rdp-remmina-fqdn.png)
 
 Windows 11 n'accepte qu'**une session interactive à la fois** : il prévient que
 l'utilisateur déjà connecté sera déconnecté, puis ouvre le bureau de `tpuser`.
 
-![Figure 16 : Session RDP ouverte sur pc-direction.glsi.local](captures/16-rdp-session-ouverte.png)
+![Figure 21 : Session RDP ouverte sur pc-direction.glsi.local](captures/16-rdp-session-ouverte.png)
 
 ### 6.4 TigerVNC et noVNC
 
@@ -560,7 +564,7 @@ et le code 200 que la page `vnc.html` est servie. L'authentification est exigée
 http://srv-glsi.glsi.local:6080/vnc.html
 ```
 
-![Figure 17 : noVNC ouvert par FQDN depuis le client Kali — le serveur VNC demande son mot de passe](captures/17-novnc-par-fqdn.png)
+![Figure 22 : noVNC ouvert par FQDN depuis le client Kali — le serveur VNC demande son mot de passe](captures/17-novnc-par-fqdn.png)
 
 ### 6.5 Observations de sécurité
 
@@ -592,7 +596,7 @@ Six groupes, deux comptes par service, soit dix comptes de service plus `admin_g
 Les mots de passe sont générés aléatoirement et déposés dans `/root/glsi-secrets.txt` en
 mode `600`. Ils n'apparaissent dans aucun fichier du dépôt ni dans aucune capture.
 
-![Figure 18 : Groupes et comptes Samba](captures/18-groupes-et-comptes.png)
+![Figure 23 : Groupes et comptes Samba](captures/18-groupes-et-comptes.png)
 
 ### 7.2 Arborescence et permissions
 
@@ -612,7 +616,7 @@ Le mode **2770** se lit en deux parties :
 - le **770** donne `rwx` au groupe et **rien** aux autres : un compte hors du groupe ne peut
   même pas lister le répertoire.
 
-![Figure 19 : Arborescence et permissions](captures/19-arborescence-permissions.png)
+![Figure 24 : Arborescence et permissions](captures/19-arborescence-permissions.png)
 
 ### 7.3 Accès transversaux par ACL
 
@@ -624,7 +628,7 @@ setfacl -m  g:Direction:r-x /srv/partages/Projets
 setfacl -dm g:Direction:r-x /srv/partages/Projets
 ```
 
-![Figure 20 : ACL donnant la lecture à Direction sur Projets](captures/20-acl-direction-projets.png)
+![Figure 25 : ACL donnant la lecture à Direction sur Projets](captures/20-acl-direction-projets.png)
 
 ### 7.4 Configuration Samba
 
@@ -669,9 +673,9 @@ Exemple de partage, `Projets` :
 une protection** — on y accède en tapant son chemin complet — mais une réduction de surface.
 La protection réelle vient de `valid users` et des permissions Linux.
 
-![Figure 21 : testparm, configuration effective](captures/21-testparm.png)
+![Figure 26 : testparm, configuration effective](captures/21-testparm.png)
 
-![Figure 32 : Connexions actives et partages verrouillés (smbstatus)](captures/32-smbstatus.png)
+![Figure 27 : Connexions actives et partages verrouillés (smbstatus)](captures/32-smbstatus.png)
 
 ### 7.5 Permissions Linux et restrictions Samba
 
@@ -718,7 +722,7 @@ Le fichier créé depuis Linux appartient bien au bon groupe, ce qui valide le b
 -rwxr-xr-x 1 dev01 Developpeurs 65 Dec 26 00:47 preuve-linux.txt
 ```
 
-![Figure 22 : Montage CIFS par FQDN](captures/22-montage-cifs-fqdn.png)
+![Figure 28 : Montage CIFS par FQDN](captures/22-montage-cifs-fqdn.png)
 
 ### 7.7 Montage persistant et rôle des options
 
@@ -743,7 +747,7 @@ ne se remplacent pas.
 
 Validation : `sudo mount -a` sans erreur, puis `findmnt -t cifs` après redémarrage.
 
-![Figure 23 : Ligne fstab et droits du fichier d'identifiants](captures/23-fstab-et-credentials.png)
+![Figure 29 : Ligne fstab et droits du fichier d'identifiants](captures/23-fstab-et-credentials.png)
 
 ### 7.8 Accès depuis Windows par nom DNS
 
@@ -767,38 +771,38 @@ parfois pour deux serveurs distincts — comportement trop fragile pour s'y fier
 
 **Preuves réalisées depuis le poste Windows `pc-direction`** (Windows 11, relié par Tailscale) :
 
-![Figure 39 : Les huit FQDN résolus depuis Windows par Resolve-DnsName](captures/39-windows-resolution-fqdn.png)
+![Figure 30 : Les huit FQDN résolus depuis Windows par Resolve-DnsName](captures/39-windows-resolution-fqdn.png)
 
-![Figure 40 : Résolution inverse depuis Windows, en interrogeant le BIND de srv-glsi](captures/40-windows-resolution-inverse.png)
+![Figure 31 : Résolution inverse depuis Windows, en interrogeant le BIND de srv-glsi](captures/40-windows-resolution-inverse.png)
 
-![Figure 41 : Ports des services testés par FQDN depuis Windows](captures/41-windows-ports-fqdn.png)
+![Figure 32 : Ports des services testés par FQDN depuis Windows](captures/41-windows-ports-fqdn.png)
 
-La figure 41 illustre l'exigence du sujet de **relever le port réellement configuré** : le
+La figure 32 illustre l'exigence du sujet de **relever le port réellement configuré** : le
 port VNC 5901, supposé par défaut, est fermé ; la session TigerVNC écoute sur **5902**
 (incident 5), et noVNC répond bien sur 6080.
 
-![Figure 36 : net use P: par FQDN avec le compte dev01, et liste des partages visibles](captures/36-windows-netuse-projets.png)
+![Figure 33 : net use P: par FQDN avec le compte dev01, et liste des partages visibles](captures/36-windows-netuse-projets.png)
 
 Avant toute authentification, `net view \\srv-glsi.glsi.local` renvoie l'**erreur système 5** :
 Samba refuse la liste des partages à une session anonyme. Une fois `dev01` authentifié, la
 liste s'affiche, et `Comptabilite` n'y figure pas (`browseable = no`).
 
-![Figure 37 : dev01 crée un fichier depuis Windows dans Projets](captures/37-windows-ecriture-projets.png)
+![Figure 34 : dev01 crée un fichier depuis Windows dans Projets](captures/37-windows-ecriture-projets.png)
 
-![Figure 38 : dev01 refusé sur Comptabilite (erreur système 5), compta01 accepté sur le même partage](captures/38-windows-refus-dev01-compta.png)
+![Figure 35 : dev01 refusé sur Comptabilite (erreur système 5), compta01 accepté sur le même partage](captures/38-windows-refus-dev01-compta.png)
 
-![Figure 35 : compta01 connecté au partage Comptabilite par FQDN](captures/35-windows-netuse-compta01.png)
+![Figure 36 : compta01 connecté au partage Comptabilite par FQDN](captures/35-windows-netuse-compta01.png)
 
 Le même accès par l'**Explorateur de fichiers**, comme le demande le sujet : Windows réclame
 des identifiants pour `comptabilite.glsi.local`, puis affiche le contenu du partage.
 
-![Figure 45 : L'Explorateur demande les identifiants pour comptabilite.glsi.local](captures/45-windows-explorateur-identification.png)
+![Figure 37 : L'Explorateur demande les identifiants pour comptabilite.glsi.local](captures/45-windows-explorateur-identification.png)
 
-![Figure 46 : \\\\comptabilite.glsi.local\\Comptabilite ouvert dans l'Explorateur avec compta01](captures/46-windows-explorateur-comptabilite.png)
+![Figure 38 : \\\\comptabilite.glsi.local\\Comptabilite ouvert dans l'Explorateur avec compta01](captures/46-windows-explorateur-comptabilite.png)
 
-![Figure 24 : admin_glsi existe sous Linux mais n'a pas de compte Samba — connexion refusée](captures/24-controle-deux-niveaux.png)
+![Figure 39 : admin_glsi existe sous Linux mais n'a pas de compte Samba — connexion refusée](captures/24-controle-deux-niveaux.png)
 
-![Figure 25 : Journaux Samba par client et refus enregistrés](captures/25-journaux-samba.png)
+![Figure 40 : Journaux Samba par client et refus enregistrés](captures/25-journaux-samba.png)
 
 ## 8. Mission 6 : matrice de contrôle des accès
 
@@ -824,20 +828,20 @@ Les refus apparaissent côté serveur dans `/var/log/samba/` :
 make_connection_snum: create_connection_session_info failed: NT_STATUS_ACCESS_DENIED
 ```
 
-![Figure 26 : Matrice de contrôle des accès, testée depuis srv-glsi](captures/26-matrice-acces.png)
+![Figure 41 : Matrice de contrôle des accès, testée depuis srv-glsi](captures/26-matrice-acces.png)
 
 La même matrice, testée **depuis le poste Windows** par le binôme, donne exactement les mêmes
 résultats pour `dev01`, `compta01` et `dir01` :
 
-![Figure 34 : Matrice de contrôle des accès, testée depuis Windows](captures/34-windows-matrice.png)
+![Figure 42 : Matrice de contrôle des accès, testée depuis Windows](captures/34-windows-matrice.png)
 
 Deux cas pris sur le vif, par FQDN :
 
-![Figure 30 : Accès autorisé — dev01 lit et écrit dans Projets](captures/30-acces-autorise-dev01.png)
+![Figure 43 : Accès autorisé — dev01 lit et écrit dans Projets](captures/30-acces-autorise-dev01.png)
 
-![Figure 31 : Accès refusé — dev01 sur Comptabilite, puis compta01 sur le même partage](captures/31-acces-refuse-dev01.png)
+![Figure 44 : Accès refusé — dev01 sur Comptabilite, puis compta01 sur le même partage](captures/31-acces-refuse-dev01.png)
 
-La figure 31 est la démonstration la plus nette de la politique : `dev01`, dont `id` montre
+La figure 44 est la démonstration la plus nette de la politique : `dev01`, dont `id` montre
 qu'il n'appartient qu'à `Developpeurs` et `Collaborateurs`, reçoit
 `NT_STATUS_ACCESS_DENIED` ; `compta01`, membre de `Comptabilite`, liste le contenu du
 **même** partage. Ce n'est donc ni le nom, ni le réseau, ni le service qui bloque : c'est
@@ -895,19 +899,19 @@ Preuves, étape par étape :
 
 | # | Figure(s) |
 |---|---|
-| 1 | figure 6 (bail obtenu par le client) |
-| 2 | figures 12 (client Linux) et 39 (client Windows) |
-| 3 | figure 13 (port 22 en écoute) et figure 41 (port 22 joignable par FQDN depuis Windows) |
-| 4 | figure 36 (`net use P:` par FQDN) |
-| 5 | figures 22 et 23 (montage CIFS ponctuel et persistant) |
-| 6 | figures 37 et 33 (Windows → Linux), figure 47 (Linux → Windows) |
-| 7 | figure 38 (erreur système 5 sous Windows) et figure 31 (`NT_STATUS_ACCESS_DENIED` sous Linux) |
+| 1 | figure 7 (bail obtenu par le client) |
+| 2 | figures 15 (client Linux) et 30 (client Windows) |
+| 3 | figure 16 (port 22 en écoute) et figure 32 (port 22 joignable par FQDN depuis Windows) |
+| 4 | figure 33 (`net use P:` par FQDN) |
+| 5 | figures 28 et 29 (montage CIFS ponctuel et persistant) |
+| 6 | figures 34 et 45 (Windows → Linux), figure 46 (Linux → Windows) |
+| 7 | figure 35 (erreur système 5 sous Windows) et figure 44 (`NT_STATUS_ACCESS_DENIED` sous Linux) |
 
-![Figure 33 : Depuis Linux, le fichier créé sous Windows (test-windows.txt) et celui créé sous Linux sont dans le même partage](captures/33-fichier-croise-linux.png)
+![Figure 45 : Depuis Linux, le fichier créé sous Windows (test-windows.txt) et celui créé sous Linux sont dans le même partage](captures/33-fichier-croise-linux.png)
 
 Et dans l'autre sens, le fichier créé sous Linux est lu depuis Windows :
 
-![Figure 47 : Depuis Windows, lecture du fichier créé sous Linux dans le même partage](captures/47-windows-lit-fichier-linux.png)
+![Figure 46 : Depuis Windows, lecture du fichier créé sous Linux dans le même partage](captures/47-windows-lit-fichier-linux.png)
 
 ### 9.1 La chaîne de fonctionnement
 
@@ -970,7 +974,7 @@ sudo -u _kea kea-dhcp4 -t /etc/kea/kea-dhcp4.conf   # test sous le bon utilisate
 de syntaxe **sous `_kea`** vérifie du même coup la syntaxe, les permissions et le
 confinement.
 
-![Figure 28 : Refus AppArmor de dac_override dans le journal noyau](captures/28-incident-apparmor-kea.png)
+![Figure 47 : Refus AppArmor de dac_override dans le journal noyau](captures/28-incident-apparmor-kea.png)
 
 ### Incident 2 — Le nom DNS ne se résout pas, la connectivité IP fonctionne
 
@@ -1010,14 +1014,14 @@ Get-DnsClientNrptPolicy                     # côté Windows
 où aucun serveur ne répond (`192.168.50.99`). Le ping par adresse passe, le ping par nom
 échoue : la panne est bien dans la résolution, pas dans le réseau.
 
-![Figure 49 : Incident DNS reproduit — le ping par IP répond, le ping par nom échoue](captures/49-incident-dns-symptome.png)
+![Figure 48 : Incident DNS reproduit — le ping par IP répond, le ping par nom échoue](captures/49-incident-dns-symptome.png)
 
 `dig @192.168.50.10` répond correctement : le serveur et la zone sont sains, c'est le client
 qui interroge le mauvais serveur. La correction consiste à redemander la configuration au
 DHCP (`dhcpcd -n eth3`), qui réécrit `/etc/resolv.conf` avec `nameserver 192.168.50.10` et
 `domain glsi.local`. Le ping par nom repasse.
 
-![Figure 50 : Diagnostic (dig direct sur le serveur), correction par DHCP et validation](captures/50-incident-dns-correction.png)
+![Figure 49 : Diagnostic (dig direct sur le serveur), correction par DHCP et validation](captures/50-incident-dns-correction.png)
 
 ### Incident 3 — SSH refuse la connexion
 
@@ -1048,13 +1052,13 @@ Avec le bon nom, `nc -zv` confirme que le port 22 est ouvert ; un mauvais mot de
 alors `Permission denied (publickey,password)` : le service fonctionne, c'est
 l'authentification qui échoue.
 
-![Figure 51 : Incident SSH reproduit — nom mal saisi, puis mauvais mot de passe](captures/51-incident-ssh-symptome.png)
+![Figure 50 : Incident SSH reproduit — nom mal saisi, puis mauvais mot de passe](captures/51-incident-ssh-symptome.png)
 
 Le journal du serveur enregistre chaque échec, avec le compte visé et l'adresse du client
 (`192.168.50.100`, la VM Kali). **Validation** : avec le bon mot de passe, la connexion par
-FQDN aboutit (figure 14) et le journal l'enregistre comme `Accepted password` (figure 44).
+FQDN aboutit (figure 17) et le journal l'enregistre comme `Accepted password` (figure 18).
 
-![Figure 56 : Journal SSH de srv-glsi — les tentatives échouées depuis le client Kali](captures/56-incident-ssh-journal.png)
+![Figure 51 : Journal SSH de srv-glsi — les tentatives échouées depuis le client Kali](captures/56-incident-ssh-journal.png)
 
 ### Incident 4 — RDP échoue
 
@@ -1073,10 +1077,10 @@ couche par couche : le nom résout (`getent hosts`), le port 3389 répond (`nc -
 réseau et pare-feu sont bons. Le test `xfreerdp3 +auth-only`, qui vérifie seulement
 l'authentification sans ouvrir de session, renvoie `ERRCONNECT_LOGON_FAILURE` avec un mauvais
 mot de passe : la cause est l'identifiant. **Validation** : avec le mot de passe réinitialisé
-(`net user tpuser *`) et `tpuser` membre des Utilisateurs du Bureau à distance (figure 48), la
-session s'ouvre par le FQDN (figure 16).
+(`net user tpuser *`) et `tpuser` membre des Utilisateurs du Bureau à distance (figure 19), la
+session s'ouvre par le FQDN (figure 21).
 
-![Figure 54 : Incident RDP reproduit — DNS et port valides, échec d'authentification](captures/54-incident-rdp.png)
+![Figure 52 : Incident RDP reproduit — DNS et port valides, échec d'authentification](captures/54-incident-rdp.png)
 
 ### Incident 5 — VNC refuse de démarrer *(réellement rencontré)*
 
@@ -1110,7 +1114,7 @@ Le port RFB devient **5902**, et websockify doit être reconfiguré vers `localh
 **Validation.** `ss -tln | grep 5902` renvoie bien `Xtigervnc` en écoute, et
 `http://srv-glsi.glsi.local:6080/vnc.html` répond `200`. Correction appliquée et vérifiée.
 
-![Figure 29 : Sockets abstraites Xwayland occupant l'affichage :1](captures/29-incident-xwayland-display.png)
+![Figure 53 : Sockets abstraites Xwayland occupant l'affichage :1](captures/29-incident-xwayland-display.png)
 
 ### Incident 6 — Le partage est visible mais l'accès est refusé
 
@@ -1130,13 +1134,13 @@ groupe — **penser à la reconnexion** ; permissions Linux trop strictes ; **bi
 manquant**, qui fait changer les fichiers de groupe ; `write list` oublié.
 
 **Reproduction réelle.** `dev01` tente d'accéder à Comptabilite : refus côté Linux
-(figure 31) et côté Windows avec l'erreur 5 (figure 38) ; le journal Samba l'enregistre
-(figure 25). Le diagnostic, à faire dans l'ordre, montre la cause : le partage n'admet que
+(figure 44) et côté Windows avec l'erreur 5 (figure 35) ; le journal Samba l'enregistre
+(figure 40). Le diagnostic, à faire dans l'ordre, montre la cause : le partage n'admet que
 `@Comptabilite` et `dev01` n'appartient qu'à `Developpeurs` et `Collaborateurs`. Ici le refus
 est **voulu** (matrice d'accès) : la « correction » serait d'ajouter le compte au groupe
 (`usermod -aG Comptabilite`), ce que la politique interdit.
 
-![Figure 55 : Diagnostic du refus — valid users = @Comptabilite, dev01 hors du groupe](captures/55-incident-samba-diagnostic.png)
+![Figure 54 : Diagnostic du refus — valid users = @Comptabilite, dev01 hors du groupe](captures/55-incident-samba-diagnostic.png)
 
 ### Incident 7 — Le montage CIFS retourne `Permission denied`
 
@@ -1151,9 +1155,9 @@ d'identifiants : pas d'espace autour du `=`, mode `600`.
 denied`. Dialecte forcé à `vers=1.0` : `mount error(95): Operation not supported`, car Samba
 refuse SMB1. `dmesg` distingue les deux (`-13` à la création de session, `-95` à la
 négociation). **Validation** : avec le fichier d'identifiants et `vers=3.0`, le montage par
-FQDN réussit (figure 22).
+FQDN réussit (figure 28).
 
-![Figure 52 : Incident CIFS reproduit — erreur 13 (identifiants) et 95 (SMB1 refusé)](captures/52-incident-cifs-permission-denied.png)
+![Figure 55 : Incident CIFS reproduit — erreur 13 (identifiants) et 95 (SMB1 refusé)](captures/52-incident-cifs-permission-denied.png)
 
 ### Incident 8 — Le montage persistant échoue au démarrage
 
@@ -1175,9 +1179,9 @@ d'identifiants absent : `mount -a` renvoie `error 2 ... opening credential file`
 `nofail`, l'erreur n'empêche pas le reste des montages ni le démarrage. Correction : restaurer
 la sauvegarde `/etc/fstab.bak` faite avant la modification, puis `systemctl daemon-reload`.
 **Validation** : sur `srv-glsi`, `umount` puis `mount -a` remonte le partage depuis fstab
-(figure 23).
+(figure 29).
 
-![Figure 53 : Incident fstab reproduit — fichier d'identifiants absent, puis restauration](captures/53-incident-fstab.png)
+![Figure 56 : Incident fstab reproduit — fichier d'identifiants absent, puis restauration](captures/53-incident-fstab.png)
 
 ### Incident 9 — Kea tourne mais ne distribue aucun bail *(réellement rencontré)*
 
@@ -1214,7 +1218,7 @@ sudo systemctl restart kea-dhcp4-server
 ```
 
 **Validation.** `DHCPSRV_CFGMGR_ADD_IFACE listening on interface virbr-glsi` sans
-`NO_SOCKETS_OPEN`, puis un bail réellement obtenu par un client (figure 6).
+`NO_SOCKETS_OPEN`, puis un bail réellement obtenu par un client (figure 7).
 
 **Ce que l'incident enseigne.** `systemctl is-active` prouve que le processus tourne, pas
 qu'il rend le service. C'est aussi une illustration directe de la question 3 de la
@@ -1268,7 +1272,7 @@ déjà lancé.
 **Correction.** `sudo systemctl restart novnc-glsi`.
 
 **Validation.** Le journal indique `proxying from :6080 to localhost:5902`. Depuis le client,
-*Connect* n'échoue plus : le serveur VNC répond et **demande son mot de passe** (figure 17),
+*Connect* n'échoue plus : le serveur VNC répond et **demande son mot de passe** (figure 22),
 preuve que la chaîne navigateur → websockify → TigerVNC est rétablie et que l'accès reste
 protégé par authentification.
 
@@ -1393,7 +1397,7 @@ Les services réseau ne valent que par leur **intégration**. Chacun pris isolé
 simple ; c'est leur enchaînement — DHCP qui distribue le DNS, DNS qui nomme les services,
 services qui authentifient, noyau qui autorise — qui fait l'infrastructure. C'est aussi ce
 qui rend le diagnostic contre-intuitif : **une panne se manifeste toujours à l'étape qui
-suit celle où elle se produit**. Nos deux incidents réels l'illustrent bien — un refus de
+suit celle où elle se produit**. Deux de nos incidents réels l'illustrent bien — un refus de
 capacité AppArmor s'est présenté comme un fichier introuvable, et une socket invisible comme
 un serveur X déjà lancé. D'où la méthode retenue : remonter la chaîne du bas vers le haut,
 une couche à la fois, au lieu de deviner.
